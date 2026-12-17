@@ -4,7 +4,7 @@ Status is Proposed until the owner approves it.
 
 | Topic | Choice | Trade-off | Status |
 |---|---|---|---|
-| Language | JavaScript | Simpler now; TypeScript conversion costs work later | Proposed |
+| Language | JavaScript | Simpler now; TypeScript conversion costs work later | Approved |
 | Repository | One repo: client, server, docs | Simple; deploy each folder separately | Proposed |
 | Package manager | npm | Ships with Node | Proposed |
 | Styling | CSS Modules + CSS variables | Build the design system ourselves | Proposed |
