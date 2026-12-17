@@ -15,3 +15,4 @@ Status is Proposed until the owner approves it.
 | LLM and embeddings | Decide at M5 | | Open |
 | Storage and jobs | Decide at M4 | | Open |
 | Hosting | Decide at M8 | | Open |
+| Accessibility linting | eslint-plugin-jsx-a11y | Not installed: no release supports ESLint 10 yet; use Lighthouse and axe DevTools until then | Deferred |
