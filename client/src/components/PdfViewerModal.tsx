@@ -93,7 +93,7 @@ export const PdfViewerModal: React.FC = () => {
         !best || Math.abs(ex.page - currentPage) < Math.abs(best.page - currentPage)
           ? ex
           : best,
-      material.excerpts[0]
+      material.excerpts[0],
     );
 
   return (
@@ -114,7 +114,8 @@ export const PdfViewerModal: React.FC = () => {
         >
           <div className="flex flex-col gap-1 min-w-0">
             <span className="font-mono text-mono-sm text-lime-sharp">
-              {course?.code || 'COURSE'} · PAGE {currentPage} OF {material.totalPages} ({percent}%)
+              {course?.code || 'COURSE'} · PAGE {currentPage} OF {material.totalPages} (
+              {percent}%)
             </span>
             <h2
               id="pdf-viewer-title"
@@ -149,12 +150,15 @@ export const PdfViewerModal: React.FC = () => {
                 Indexed Passage · p. {matchedExcerpt?.page || currentPage}
               </span>
               <span className="font-body text-body-sm text-light-on-surface-variant">
-                {material.sizeLabel} · {material.status === 'indexed' ? 'Indexed' : 'Indexing...'}
+                {material.sizeLabel} ·{' '}
+                {material.status === 'indexed' ? 'Indexed' : 'Indexing...'}
               </span>
             </div>
 
             <h3 className="font-headline text-headline-md text-light-on-surface">
-              {matchedExcerpt ? matchedExcerpt.heading : `${material.shortLabel} — Page ${currentPage}`}
+              {matchedExcerpt
+                ? matchedExcerpt.heading
+                : `${material.shortLabel} — Page ${currentPage}`}
             </h3>
 
             <p className="font-body text-body-md text-light-on-surface leading-relaxed">
@@ -214,7 +218,7 @@ export const PdfViewerModal: React.FC = () => {
                 closePdfReader();
                 openTutor(
                   material.courseId,
-                  `Explain ${topic} from ${material.shortLabel} (p. ${currentPage})`
+                  `Explain ${topic} from ${material.shortLabel} (p. ${currentPage})`,
                 );
               }}
               style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}

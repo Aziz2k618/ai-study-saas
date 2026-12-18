@@ -19,17 +19,17 @@ export const DashboardPage: React.FC = () => {
   const firstName = state.user.fullName.split(' ')[0] || 'Maya';
   const indexedCount = useMemo(
     () => state.materials.filter((m) => m.status === 'indexed').length,
-    [state.materials]
+    [state.materials],
   );
 
   const completedQuizzes = useMemo(
     () => state.quizzes.filter((q) => q.status === 'completed'),
-    [state.quizzes]
+    [state.quizzes],
   );
 
   const upcomingQuizzes = useMemo(
     () => state.quizzes.filter((q) => q.status === 'upcoming'),
-    [state.quizzes]
+    [state.quizzes],
   );
 
   const quizAccuracy = useMemo(() => {
@@ -82,12 +82,14 @@ export const DashboardPage: React.FC = () => {
             Welcome back, {firstName}
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            {upcomingQuizzes.length}{' '}
-            {upcomingQuizzes.length === 1 ? 'quiz' : 'quizzes'} due this week and{' '}
+            {upcomingQuizzes.length} {upcomingQuizzes.length === 1 ? 'quiz' : 'quizzes'}{' '}
+            due this week and{' '}
             {Math.max(
               0,
-              (state.materials.find((m) => m.id === 'mat-cs301-lec07')?.totalPages || 32) -
-                (state.materials.find((m) => m.id === 'mat-cs301-lec07')?.currentPage || 14)
+              (state.materials.find((m) => m.id === 'mat-cs301-lec07')?.totalPages ||
+                32) -
+                (state.materials.find((m) => m.id === 'mat-cs301-lec07')?.currentPage ||
+                  14),
             )}{' '}
             pages left in Algorithms Lecture 07.
           </p>
@@ -227,7 +229,14 @@ export const DashboardPage: React.FC = () => {
               aria-label={`${quizAccuracy} percent quiz accuracy`}
               className="shrink-0"
             >
-              <circle cx="28" cy="28" r="22" fill="none" stroke="#DBEAFE" strokeWidth="6" />
+              <circle
+                cx="28"
+                cy="28"
+                r="22"
+                fill="none"
+                stroke="#DBEAFE"
+                strokeWidth="6"
+              />
               <circle
                 cx="28"
                 cy="28"
@@ -264,7 +273,10 @@ export const DashboardPage: React.FC = () => {
                 Daily goal: 90 min
               </span>
             </div>
-            <div className="flex items-center gap-1 pb-1" aria-label="6 of 7 days completed this week">
+            <div
+              className="flex items-center gap-1 pb-1"
+              aria-label="6 of 7 days completed this week"
+            >
               <span className="w-2.5 h-2.5 rounded-full bg-navy-deep" />
               <span className="w-2.5 h-2.5 rounded-full bg-navy-deep" />
               <span className="w-2.5 h-2.5 rounded-full bg-navy-deep" />
@@ -282,7 +294,10 @@ export const DashboardPage: React.FC = () => {
         {/* Left Column (8 cols) */}
         <div className="lg:col-span-8 flex flex-col gap-section-gap">
           {/* Recent Courses */}
-          <section aria-labelledby="recent-courses-heading" className="flex flex-col gap-gutter-lg">
+          <section
+            aria-labelledby="recent-courses-heading"
+            className="flex flex-col gap-gutter-lg"
+          >
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <h2
                 id="recent-courses-heading"
@@ -302,8 +317,12 @@ export const DashboardPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
               {recentCourses.map((course) => {
                 const theme = COURSE_ACCENT_THEMES[course.accent];
-                const coursePdfs = state.materials.filter((m) => m.courseId === course.id).length;
-                const courseQuizzes = state.quizzes.filter((q) => q.courseId === course.id).length;
+                const coursePdfs = state.materials.filter(
+                  (m) => m.courseId === course.id,
+                ).length;
+                const courseQuizzes = state.quizzes.filter(
+                  (q) => q.courseId === course.id,
+                ).length;
 
                 return (
                   <article
@@ -325,10 +344,14 @@ export const DashboardPage: React.FC = () => {
                           bookmark
                         </span>
                       </div>
-                      <h3 className={`font-headline text-title-lg ${theme.titleClass} text-balance`}>
+                      <h3
+                        className={`font-headline text-title-lg ${theme.titleClass} text-balance`}
+                      >
                         {course.title}
                       </h3>
-                      <p className={`font-body text-body-sm ${theme.subTextClass} tabular-nums`}>
+                      <p
+                        className={`font-body text-body-sm ${theme.subTextClass} tabular-nums`}
+                      >
                         {coursePdfs} {coursePdfs === 1 ? 'PDF' : 'PDFs'} · {courseQuizzes}{' '}
                         {courseQuizzes === 1 ? 'quiz' : 'quizzes'}
                       </p>
@@ -337,7 +360,9 @@ export const DashboardPage: React.FC = () => {
                     <div className="flex flex-col gap-gutter-md">
                       <div className="flex flex-col gap-1.5">
                         <div className="flex items-center justify-between">
-                          <span className={`font-label text-label-md ${theme.subTextClass}`}>
+                          <span
+                            className={`font-label text-label-md ${theme.subTextClass}`}
+                          >
                             Mastery
                           </span>
                           <span
@@ -367,7 +392,10 @@ export const DashboardPage: React.FC = () => {
                           onClick={() => openTutor(course.id)}
                           className={`inline-flex items-center gap-1 font-label text-label-md ${theme.secondaryBtnClass} transition-colors`}
                         >
-                          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                          <span
+                            className="material-symbols-outlined text-[16px]"
+                            aria-hidden="true"
+                          >
                             smart_toy
                           </span>
                           <span>Tutor</span>
@@ -412,13 +440,19 @@ export const DashboardPage: React.FC = () => {
             <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant shadow-sm">
               {continueMaterials.map((mat, idx) => {
                 const course = state.courses.find((c) => c.id === mat.courseId);
-                const percent = Math.round((mat.currentPage / Math.max(1, mat.totalPages)) * 100);
+                const percent = Math.round(
+                  (mat.currentPage / Math.max(1, mat.totalPages)) * 100,
+                );
                 const dash = ((percent / 100) * 125.7).toFixed(1);
                 const ringColors =
                   mat.ringColor === 'teal'
                     ? { track: '#CCFBF1', stroke: '#0F766E', label: 'text-teal-deep' }
                     : mat.ringColor === 'violet'
-                      ? { track: '#EDE9FE', stroke: '#6D28D9', label: 'text-violet-electric' }
+                      ? {
+                          track: '#EDE9FE',
+                          stroke: '#6D28D9',
+                          label: 'text-violet-electric',
+                        }
                       : { track: '#DBEAFE', stroke: '#1D4ED8', label: 'text-cobalt' };
 
                 const roundedEdge =
@@ -437,7 +471,12 @@ export const DashboardPage: React.FC = () => {
                   >
                     <div className="flex items-center gap-gutter-lg min-w-0">
                       <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
-                        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+                        <svg
+                          width="48"
+                          height="48"
+                          viewBox="0 0 48 48"
+                          aria-hidden="true"
+                        >
                           <circle
                             cx="24"
                             cy="24"
@@ -468,7 +507,8 @@ export const DashboardPage: React.FC = () => {
                             {course?.code || 'COURSE'}
                           </span>
                           <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                            Page {mat.currentPage} of {mat.totalPages} · {mat.lastStudiedLabel}
+                            Page {mat.currentPage} of {mat.totalPages} ·{' '}
+                            {mat.lastStudiedLabel}
                           </span>
                         </div>
                         <h3 className="font-title text-title-md text-light-on-surface truncate">
@@ -500,14 +540,22 @@ export const DashboardPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <div className="flex items-center gap-2.5">
                     <span
-                      style={{ background: 'linear-gradient(135deg, #6D28D9 0%, #4338CA 100%)' }}
+                      style={{
+                        background: 'linear-gradient(135deg, #6D28D9 0%, #4338CA 100%)',
+                      }}
                       className="w-8 h-8 rounded text-on-violet-electric flex items-center justify-center shrink-0"
                     >
-                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      <span
+                        className="material-symbols-outlined text-[18px]"
+                        aria-hidden="true"
+                      >
                         smart_toy
                       </span>
                     </span>
-                    <h2 id="ai-tutor-heading" className="font-headline text-headline-md text-on-navy-deep">
+                    <h2
+                      id="ai-tutor-heading"
+                      className="font-headline text-headline-md text-on-navy-deep"
+                    >
                       AI Tutor
                     </h2>
                   </div>
@@ -521,7 +569,8 @@ export const DashboardPage: React.FC = () => {
                     CS 301 · LECTURE 07, P. 14
                   </span>
                   <p className="font-body text-body-sm text-light-primary-soft text-pretty">
-                    Memoization caches overlapping subproblems top-down, while tabulation fills the DP table iteratively.
+                    Memoization caches overlapping subproblems top-down, while tabulation
+                    fills the DP table iteratively.
                   </p>
                 </div>
 
@@ -535,7 +584,9 @@ export const DashboardPage: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => openTutor('neur204', 'Compare LTP and LTD in Chapter 5')}
+                    onClick={() =>
+                      openTutor('neur204', 'Compare LTP and LTD in Chapter 5')
+                    }
                     className="text-left px-3 py-2 rounded bg-light-surface-container-lowest/10 hover:bg-light-surface-container-lowest/15 text-on-navy-deep font-body text-body-sm transition-colors"
                   >
                     "Compare LTP and LTD in Chapter 5"
@@ -553,7 +604,9 @@ export const DashboardPage: React.FC = () => {
                   />
                   <button
                     type="submit"
-                    style={{ background: 'linear-gradient(135deg, #6D28D9 0%, #4338CA 100%)' }}
+                    style={{
+                      background: 'linear-gradient(135deg, #6D28D9 0%, #4338CA 100%)',
+                    }}
                     className="px-4 py-2 rounded text-on-violet-electric font-label text-label-lg hover:opacity-95 transition-opacity shrink-0"
                   >
                     Ask
@@ -564,7 +617,10 @@ export const DashboardPage: React.FC = () => {
           </section>
 
           {/* Quiz Activity */}
-          <section aria-labelledby="quiz-activity-heading" className="flex flex-col gap-gutter-lg">
+          <section
+            aria-labelledby="quiz-activity-heading"
+            className="flex flex-col gap-gutter-lg"
+          >
             <div className="flex items-center justify-between gap-gutter-sm">
               <h2
                 id="quiz-activity-heading"
@@ -598,12 +654,15 @@ export const DashboardPage: React.FC = () => {
                     </span>
                   </div>
                   <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums text-balance">
-                    {featuredUpcoming.questions.length} questions · From {featuredUpcoming.sourceLabel}
+                    {featuredUpcoming.questions.length} questions · From{' '}
+                    {featuredUpcoming.sourceLabel}
                   </p>
                   <button
                     type="button"
                     onClick={() => startQuiz(featuredUpcoming.id)}
-                    style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                    style={{
+                      background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                    }}
                     className="w-full py-2 rounded text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity"
                   >
                     Start quiz
@@ -617,7 +676,9 @@ export const DashboardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigate('quizzes')}
-                    style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                    style={{
+                      background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                    }}
                     className="w-full py-2 rounded text-light-on-primary font-label text-label-md hover:opacity-95"
                   >
                     Generate new practice quiz

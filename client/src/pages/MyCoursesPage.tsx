@@ -50,7 +50,8 @@ export const MyCoursesPage: React.FC = () => {
             My Courses
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Organize your semester coursework, uploaded PDF materials, and AI-grounded mastery progress.
+            Organize your semester coursework, uploaded PDF materials, and AI-grounded
+            mastery progress.
           </p>
         </div>
 
@@ -74,7 +75,11 @@ export const MyCoursesPage: React.FC = () => {
         aria-label="Filter courses"
         className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg"
       >
-        <div className="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Course subjects">
+        <div
+          className="flex flex-wrap items-center gap-gutter-sm"
+          role="tablist"
+          aria-label="Course subjects"
+        >
           <button
             type="button"
             role="tab"
@@ -132,9 +137,11 @@ export const MyCoursesPage: React.FC = () => {
         >
           {filteredCourses.map((course) => {
             const theme = COURSE_ACCENT_THEMES[course.accent];
-            const pdfCount = state.materials.filter((m) => m.courseId === course.id).length;
+            const pdfCount = state.materials.filter(
+              (m) => m.courseId === course.id,
+            ).length;
             const completedQuizCount = state.quizzes.filter(
-              (q) => q.courseId === course.id && q.status === 'completed'
+              (q) => q.courseId === course.id && q.status === 'completed',
             ).length;
 
             return (
@@ -154,12 +161,17 @@ export const MyCoursesPage: React.FC = () => {
                       {course.subject}
                     </span>
                   </div>
-                  <h2 className={`font-headline text-title-lg ${theme.titleClass} text-balance`}>
+                  <h2
+                    className={`font-headline text-title-lg ${theme.titleClass} text-balance`}
+                  >
                     {course.title}
                   </h2>
-                  <p className={`font-body text-body-sm ${theme.subTextClass} tabular-nums`}>
-                    {pdfCount} {pdfCount === 1 ? 'PDF' : 'PDFs'} uploaded · {completedQuizCount}{' '}
-                    {completedQuizCount === 1 ? 'quiz' : 'quizzes'} completed
+                  <p
+                    className={`font-body text-body-sm ${theme.subTextClass} tabular-nums`}
+                  >
+                    {pdfCount} {pdfCount === 1 ? 'PDF' : 'PDFs'} uploaded ·{' '}
+                    {completedQuizCount} {completedQuizCount === 1 ? 'quiz' : 'quizzes'}{' '}
+                    completed
                   </p>
                 </div>
 
@@ -169,7 +181,9 @@ export const MyCoursesPage: React.FC = () => {
                       <span className={`font-label text-label-md ${theme.subTextClass}`}>
                         Course mastery
                       </span>
-                      <span className={`font-label text-label-md ${theme.titleClass} tabular-nums`}>
+                      <span
+                        className={`font-label text-label-md ${theme.titleClass} tabular-nums`}
+                      >
                         {course.mastery}%
                       </span>
                     </div>
@@ -196,7 +210,10 @@ export const MyCoursesPage: React.FC = () => {
                       onClick={() => openTutor(course.id)}
                       className={`inline-flex items-center gap-1.5 font-label text-label-md ${theme.secondaryBtnClass} transition-colors`}
                     >
-                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      <span
+                        className="material-symbols-outlined text-[16px]"
+                        aria-hidden="true"
+                      >
                         smart_toy
                       </span>
                       <span>Ask AI Tutor</span>
@@ -228,7 +245,8 @@ export const MyCoursesPage: React.FC = () => {
                 No courses match your selection
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Create a new course to upload PDF lecture notes, generate grounded quizzes, and ask the AI Tutor.
+                Create a new course to upload PDF lecture notes, generate grounded
+                quizzes, and ask the AI Tutor.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
@@ -242,10 +260,15 @@ export const MyCoursesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('create-course')}
-                style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                style={{
+                  background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                }}
                 className="inline-flex items-center gap-gutter-sm px-5 py-2 rounded text-light-on-primary font-label text-label-lg hover:opacity-95"
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
                   add
                 </span>
                 <span>Create Course</span>

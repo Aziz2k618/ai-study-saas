@@ -5,16 +5,20 @@ export const QuizzesPage: React.FC = () => {
   const { state, startQuiz, reviewQuiz, resetQuizForRetry, generateQuiz } = useStudy();
 
   const [courseFilter, setCourseFilter] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'upcoming' | 'completed'>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'upcoming' | 'completed'>(
+    'all',
+  );
 
   const [genModalOpen, setGenModalOpen] = useState(false);
   const [genCourseId, setGenCourseId] = useState<string>(state.courses[0]?.id || 'cs301');
   const [genSourceMatId, setGenSourceMatId] = useState<string>('all');
-  const [genCount, setGenCount] = useState<number>(state.preferences.defaultQuizLength || 5);
+  const [genCount, setGenCount] = useState<number>(
+    state.preferences.defaultQuizLength || 5,
+  );
 
   const completedAll = useMemo(
     () => state.quizzes.filter((q) => q.status === 'completed'),
-    [state.quizzes]
+    [state.quizzes],
   );
 
   const avgScore = useMemo(() => {
@@ -29,9 +33,9 @@ export const QuizzesPage: React.FC = () => {
         (q) =>
           q.status === 'upcoming' &&
           (courseFilter === 'all' || q.courseCode === courseFilter) &&
-          (statusFilter === 'all' || statusFilter === 'upcoming')
+          (statusFilter === 'all' || statusFilter === 'upcoming'),
       ),
-    [state.quizzes, courseFilter, statusFilter]
+    [state.quizzes, courseFilter, statusFilter],
   );
 
   const filteredCompleted = useMemo(
@@ -40,17 +44,15 @@ export const QuizzesPage: React.FC = () => {
         (q) =>
           q.status === 'completed' &&
           (courseFilter === 'all' || q.courseCode === courseFilter) &&
-          (statusFilter === 'all' || statusFilter === 'completed')
+          (statusFilter === 'all' || statusFilter === 'completed'),
       ),
-    [state.quizzes, courseFilter, statusFilter]
+    [state.quizzes, courseFilter, statusFilter],
   );
 
   const genCourseMaterials = useMemo(
     () =>
-      state.materials.filter(
-        (m) => m.courseId === genCourseId && m.status === 'indexed'
-      ),
-    [state.materials, genCourseId]
+      state.materials.filter((m) => m.courseId === genCourseId && m.status === 'indexed'),
+    [state.materials, genCourseId],
   );
 
   const avgDash = ((avgScore / 100) * 138.2).toFixed(1);
@@ -80,7 +82,8 @@ export const QuizzesPage: React.FC = () => {
             Quizzes
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Practice with AI-generated quizzes grounded in your uploaded PDFs and review missed concepts.
+            Practice with AI-generated quizzes grounded in your uploaded PDFs and review
+            missed concepts.
           </p>
         </div>
 
@@ -180,7 +183,11 @@ export const QuizzesPage: React.FC = () => {
             </select>
           </div>
 
-          <div className="flex flex-wrap items-center gap-gutter-xs shrink-0" role="tablist" aria-label="Quiz status">
+          <div
+            className="flex flex-wrap items-center gap-gutter-xs shrink-0"
+            role="tablist"
+            aria-label="Quiz status"
+          >
             {(['all', 'upcoming', 'completed'] as const).map((tab) => (
               <button
                 key={tab}
@@ -203,9 +210,15 @@ export const QuizzesPage: React.FC = () => {
 
       {/* Upcoming Quizzes Section */}
       {filteredUpcoming.length > 0 && (
-        <section aria-labelledby="upcoming-heading" className="flex flex-col gap-gutter-lg">
+        <section
+          aria-labelledby="upcoming-heading"
+          className="flex flex-col gap-gutter-lg"
+        >
           <div className="flex items-center justify-between gap-2">
-            <h2 id="upcoming-heading" className="font-headline text-headline-md text-light-on-surface">
+            <h2
+              id="upcoming-heading"
+              className="font-headline text-headline-md text-light-on-surface"
+            >
               Upcoming quizzes
             </h2>
             <span className="font-mono text-mono-sm text-light-primary-container tabular-nums">
@@ -219,7 +232,9 @@ export const QuizzesPage: React.FC = () => {
               return isHighlight ? (
                 <article
                   key={qz.id}
-                  style={{ background: 'linear-gradient(135deg, #1D4ED8 0%, #312E81 100%)' }}
+                  style={{
+                    background: 'linear-gradient(135deg, #1D4ED8 0%, #312E81 100%)',
+                  }}
                   className="h-full rounded-md text-on-cobalt p-card-padding flex flex-col justify-between gap-gutter-lg shadow-sm"
                 >
                   <div className="flex flex-col gap-gutter-sm">
@@ -235,7 +250,8 @@ export const QuizzesPage: React.FC = () => {
                       {qz.title}
                     </h3>
                     <p className="font-body text-body-sm text-cobalt-soft tabular-nums">
-                      {qz.courseTitle} · {qz.questions.length} questions · ~{qz.durationMinutes} min
+                      {qz.courseTitle} · {qz.questions.length} questions · ~
+                      {qz.durationMinutes} min
                     </p>
                   </div>
 
@@ -270,7 +286,8 @@ export const QuizzesPage: React.FC = () => {
                       {qz.title}
                     </h3>
                     <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                      {qz.courseTitle} · {qz.questions.length} questions · ~{qz.durationMinutes} min
+                      {qz.courseTitle} · {qz.questions.length} questions · ~
+                      {qz.durationMinutes} min
                     </p>
                   </div>
 
@@ -281,7 +298,9 @@ export const QuizzesPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => startQuiz(qz.id)}
-                      style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                      style={{
+                        background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                      }}
                       className="px-4 py-2 rounded-full text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity shrink-0"
                     >
                       Start Quiz
@@ -296,9 +315,15 @@ export const QuizzesPage: React.FC = () => {
 
       {/* Completed Quizzes Section */}
       {filteredCompleted.length > 0 && (
-        <section aria-labelledby="completed-heading" className="flex flex-col gap-gutter-lg">
+        <section
+          aria-labelledby="completed-heading"
+          className="flex flex-col gap-gutter-lg"
+        >
           <div className="flex items-center justify-between gap-2">
-            <h2 id="completed-heading" className="font-headline text-headline-md text-light-on-surface">
+            <h2
+              id="completed-heading"
+              className="font-headline text-headline-md text-light-on-surface"
+            >
               Completed quiz history
             </h2>
             <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
@@ -313,7 +338,8 @@ export const QuizzesPage: React.FC = () => {
               const dash = ((score / 100) * 138.2).toFixed(1);
               const correct =
                 qz.correctCount ??
-                qz.questions.filter((q, idx) => qz.userAnswers[idx] === q.correctIndex).length;
+                qz.questions.filter((q, idx) => qz.userAnswers[idx] === q.correctIndex)
+                  .length;
 
               return (
                 <article
@@ -429,7 +455,8 @@ export const QuizzesPage: React.FC = () => {
                 No quizzes for this selection
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Generate a custom practice quiz from your uploaded PDFs to test your understanding and track mastery.
+                Generate a custom practice quiz from your uploaded PDFs to test your
+                understanding and track mastery.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
@@ -446,10 +473,15 @@ export const QuizzesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setGenModalOpen(true)}
-                style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                style={{
+                  background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                }}
                 className="inline-flex items-center gap-gutter-sm px-5 py-2 rounded text-light-on-primary font-label text-label-lg hover:opacity-95"
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
                   bolt
                 </span>
                 <span>Generate Quiz</span>
@@ -473,7 +505,10 @@ export const QuizzesPage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 id="quiz-modal-title" className="font-headline text-headline-md text-light-on-surface">
+              <h2
+                id="quiz-modal-title"
+                className="font-headline text-headline-md text-light-on-surface"
+              >
                 Generate AI Quiz
               </h2>
               <button
@@ -482,7 +517,10 @@ export const QuizzesPage: React.FC = () => {
                 onClick={() => setGenModalOpen(false)}
                 className="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   close
                 </span>
               </button>
@@ -566,7 +604,9 @@ export const QuizzesPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                  style={{
+                    background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                  }}
                   className="px-4 py-2 rounded text-light-on-primary font-label text-label-lg hover:opacity-95"
                 >
                   Start Quiz

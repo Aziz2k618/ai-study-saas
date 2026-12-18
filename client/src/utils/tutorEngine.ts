@@ -48,9 +48,12 @@ const STOP_WORDS = new Set([
 
 export async function extractTextFromFile(
   file: File,
-  course: Course
+  course: Course,
 ): Promise<{ excerpts: MaterialExcerpt[]; totalPages: number }> {
-  const cleanTitle = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
+  const cleanTitle = file.name
+    .replace(/\.[^/.]+$/, '')
+    .replace(/[_-]+/g, ' ')
+    .trim();
   const titleTokens = tokenize(cleanTitle).filter((t) => !STOP_WORDS.has(t));
 
   try {
@@ -62,20 +65,23 @@ export async function extractTextFromFile(
     const pageMatches = raw.match(/\/Type\s*\/Page\b/g);
     const estimatedPages = Math.max(
       6,
-      Math.min(64, pageMatches?.length || Math.round(file.size / 140_000) + 8)
+      Math.min(64, pageMatches?.length || Math.round(file.size / 140_000) + 8),
     );
 
     // Extract readable text lines (supports .txt/.md and uncompressed PDF text literals)
     let readableSegments: string[] = [];
-    if (file.name.toLowerCase().endsWith('.txt') || file.name.toLowerCase().endsWith('.md')) {
+    if (
+      file.name.toLowerCase().endsWith('.txt') ||
+      file.name.toLowerCase().endsWith('.md')
+    ) {
       readableSegments = raw
         .split(/\n{2,}/)
         .map((s) => s.replace(/\s+/g, ' ').trim())
         .filter((s) => s.length >= 30);
     } else {
-      const pdfLiterals = Array.from(raw.matchAll(/\(([A-Za-z0-9 ,.;:!?'"/%+-]{14,180})\)/g)).map(
-        (m) => m[1].replace(/\s+/g, ' ').trim()
-      );
+      const pdfLiterals = Array.from(
+        raw.matchAll(/\(([A-Za-z0-9 ,.;:!?'"/%+-]{14,180})\)/g),
+      ).map((m) => m[1].replace(/\s+/g, ' ').trim());
       const filtered = pdfLiterals.filter((s) => /[a-zA-Z]{3,}\s+[a-zA-Z]{3,}/.test(s));
       if (filtered.length >= 2) {
         for (let i = 0; i < Math.min(filtered.length, 6); i += 2) {
@@ -88,7 +94,7 @@ export async function extractTextFromFile(
       const excerpts: MaterialExcerpt[] = readableSegments.slice(0, 4).map((seg, idx) => {
         const page = Math.min(estimatedPages, Math.max(2, idx * 4 + 3));
         const kws = Array.from(
-          new Set([...titleTokens, ...tokenize(seg).filter((w) => !STOP_WORDS.has(w))])
+          new Set([...titleTokens, ...tokenize(seg).filter((w) => !STOP_WORDS.has(w))]),
         ).slice(0, 10);
         return {
           page,
@@ -105,13 +111,29 @@ export async function extractTextFromFile(
       {
         page: 3,
         heading: `${cleanTitle}: Core Definitions & Foundations`,
-        keywords: Array.from(new Set([...titleTokens, ...tokenize(course.subject), 'overview', 'definition'])),
+        keywords: Array.from(
+          new Set([
+            ...titleTokens,
+            ...tokenize(course.subject),
+            'overview',
+            'definition',
+          ]),
+        ),
         text: `${cleanTitle} introduces core models, notation, and formal problem definitions for ${course.code} (${course.title}), connecting foundational assumptions to worked lecture examples.`,
       },
       {
         page: Math.max(7, Math.round(estimatedPages * 0.45)),
         heading: `${cleanTitle}: Analytical Techniques & Worked Proofs`,
-        keywords: Array.from(new Set([...titleTokens, 'analysis', 'proof', 'example', 'complexity', 'method'])),
+        keywords: Array.from(
+          new Set([
+            ...titleTokens,
+            'analysis',
+            'proof',
+            'example',
+            'complexity',
+            'method',
+          ]),
+        ),
         text: `Step-by-step derivations in ${cleanTitle} compare trade-offs across candidate techniques, highlighting boundary conditions and common exam pitfalls.`,
       },
     ];
@@ -142,10 +164,10 @@ export function generateGroundedTutorReply(
   course: Course,
   allCourseMaterials: CourseMaterial[],
   materialFilter: string,
-  strictCitationMode: boolean
+  strictCitationMode: boolean,
 ): Omit<ChatMessage, 'id' | 'timestamp'> {
   const readyMaterials = allCourseMaterials.filter(
-    (m) => m.courseId === course.id && m.status === 'indexed'
+    (m) => m.courseId === course.id && m.status === 'indexed',
   );
   const scopedMaterials =
     materialFilter === 'all'
@@ -157,7 +179,7 @@ export function generateGroundedTutorReply(
 
   const isBroadStudyIntent =
     /(summar|overview|takeaway|explain this|what.*cover|help me study|key points|review|quiz me)/i.test(
-      lowerQuery
+      lowerQuery,
     );
 
   // Score every excerpt across scoped materials
@@ -254,25 +276,31 @@ export function generateQuizFromCourse(
   course: Course,
   materials: CourseMaterial[],
   sourceMaterialId: string,
-  requestedCount: number
+  requestedCount: number,
 ): Quiz {
-  const ready = materials.filter((m) => m.courseId === course.id && m.status === 'indexed');
+  const ready = materials.filter(
+    (m) => m.courseId === course.id && m.status === 'indexed',
+  );
   const selectedMats =
-    sourceMaterialId === 'all'
-      ? ready
-      : ready.filter((m) => m.id === sourceMaterialId);
+    sourceMaterialId === 'all' ? ready : ready.filter((m) => m.id === sourceMaterialId);
 
-  const sourcePool = selectedMats.length > 0 ? selectedMats : materials.filter((m) => m.courseId === course.id);
+  const sourcePool =
+    selectedMats.length > 0
+      ? selectedMats
+      : materials.filter((m) => m.courseId === course.id);
   const sourceLabel =
     sourceMaterialId !== 'all' && sourcePool[0]
       ? `${sourcePool[0].shortLabel} PDF`
       : sourcePool.length > 0
-        ? `${sourcePool.map((m) => m.shortLabel).slice(0, 2).join('–')} PDFs`
+        ? `${sourcePool
+            .map((m) => m.shortLabel)
+            .slice(0, 2)
+            .join('–')} PDFs`
         : `${course.code} Materials`;
 
   const questions: QuizQuestion[] = [];
   const allExcerpts = sourcePool.flatMap((m) =>
-    m.excerpts.map((ex) => ({ material: m, excerpt: ex }))
+    m.excerpts.map((ex) => ({ material: m, excerpt: ex })),
   );
 
   allExcerpts.forEach((item, idx) => {
@@ -280,10 +308,9 @@ export function generateQuizFromCourse(
       .filter((_, oIdx) => oIdx !== idx)
       .map((o) => o.excerpt.heading);
 
-    const distractorA =
-      otherHeadings[0]
-        ? `It applies only to ${otherHeadings[0].toLowerCase()} without requiring the primary precondition.`
-        : `It eliminates all intermediate states by ignoring boundary conditions.`;
+    const distractorA = otherHeadings[0]
+      ? `It applies only to ${otherHeadings[0].toLowerCase()} without requiring the primary precondition.`
+      : `It eliminates all intermediate states by ignoring boundary conditions.`;
     const distractorB = `It contradicts the definition in ${item.material.shortLabel} by reversing the causal direction.`;
     const distractorC = `It requires exponential brute-force enumeration rather than structured updates.`;
 
@@ -358,7 +385,8 @@ export function generateQuizFromCourse(
         id: `gen-fallback-3-${Date.now()}`,
         topic: 'Grounded Study Strategy',
         source: 'AI Study Workflow',
-        prompt: 'Why does AI Study index uploaded lecture PDFs before generating quizzes?',
+        prompt:
+          'Why does AI Study index uploaded lecture PDFs before generating quizzes?',
         options: [
           'To ground every question and answer explanation in verifiable page citations',
           'To randomly invent questions outside the syllabus',
@@ -368,7 +396,7 @@ export function generateQuizFromCourse(
         correctIndex: 0,
         explanation:
           'Indexing extracts headings and key passages per page so every AI Tutor response and quiz explanation points back to your actual PDFs.',
-      }
+      },
     );
   }
 

@@ -21,7 +21,10 @@ import { SettingsPage } from './pages/SettingsPage';
 const AppRouter: React.FC = () => {
   const { state } = useStudy();
 
-  if (state.route === 'login' || (!state.isAuthenticated && state.route !== 'registration')) {
+  if (
+    state.route === 'login' ||
+    (!state.isAuthenticated && state.route !== 'registration')
+  ) {
     return <LoginPage />;
   }
 

@@ -43,7 +43,7 @@ export const CreateCoursePage: React.FC = () => {
   const [code, setCode] = useState('MATH 240');
   const [subject, setSubject] = useState('Mathematics');
   const [description, setDescription] = useState(
-    'Vector spaces, eigenvalues, SVD, and applications to machine learning.'
+    'Vector spaces, eigenvalues, SVD, and applications to machine learning.',
   );
   const [accent, setAccent] = useState<CourseAccent>('cobalt');
 
@@ -119,11 +119,15 @@ export const CreateCoursePage: React.FC = () => {
                   Create Course
                 </h1>
                 <p className="font-body text-body-md text-light-primary-soft text-pretty">
-                  Set up your course space to upload lecture PDFs, ask the AI Tutor, and generate practice quizzes.
+                  Set up your course space to upload lecture PDFs, ask the AI Tutor, and
+                  generate practice quizzes.
                 </p>
               </div>
               <span className="w-11 h-11 rounded bg-light-surface-container-lowest/15 flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[24px] text-lime-sharp" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[24px] text-lime-sharp"
+                  aria-hidden="true"
+                >
                   auto_awesome
                 </span>
               </span>
@@ -159,7 +163,10 @@ export const CreateCoursePage: React.FC = () => {
                     Use the official syllabus title so PDFs stay organized.
                   </span>
                   {titleError && (
-                    <span role="alert" className="font-body text-body-sm text-light-error">
+                    <span
+                      role="alert"
+                      className="font-body text-body-sm text-light-error"
+                    >
                       Please enter a course title (at least 3 characters).
                     </span>
                   )}
@@ -299,7 +306,10 @@ export const CreateCoursePage: React.FC = () => {
                   className="rounded bg-success-container text-on-success-container p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm"
                 >
                   <div className="flex items-center gap-gutter-sm">
-                    <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[20px]"
+                      aria-hidden="true"
+                    >
                       check_circle
                     </span>
                     <span className="font-label text-label-md">
@@ -328,10 +338,15 @@ export const CreateCoursePage: React.FC = () => {
 
                 <button
                   type="submit"
-                  style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                  style={{
+                    background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                  }}
                   className="inline-flex items-center justify-center gap-gutter-sm px-6 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-opacity"
                 >
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
                     add
                   </span>
                   <span>Create Course</span>
@@ -342,7 +357,10 @@ export const CreateCoursePage: React.FC = () => {
         </section>
 
         {/* Right (5 cols): Live Course Card Preview */}
-        <aside aria-label="Live course preview" className="lg:col-span-5 flex flex-col gap-section-gap">
+        <aside
+          aria-label="Live course preview"
+          className="lg:col-span-5 flex flex-col gap-section-gap"
+        >
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-padding flex flex-col gap-gutter-lg shadow-sm">
             <div className="flex items-center justify-between">
               <h2 className="font-headline text-headline-md text-light-on-surface">
@@ -364,14 +382,20 @@ export const CreateCoursePage: React.FC = () => {
                   >
                     {code.trim() || 'COURSE'}
                   </span>
-                  <span className={`font-label text-label-sm ${previewTheme.subTextClass}`}>
+                  <span
+                    className={`font-label text-label-sm ${previewTheme.subTextClass}`}
+                  >
                     {subject || 'Subject'}
                   </span>
                 </div>
-                <h3 className={`font-headline text-title-lg ${previewTheme.titleClass} text-balance`}>
+                <h3
+                  className={`font-headline text-title-lg ${previewTheme.titleClass} text-balance`}
+                >
                   {title.trim() || 'Untitled Course'}
                 </h3>
-                <p className={`font-body text-body-sm ${previewTheme.subTextClass} text-pretty`}>
+                <p
+                  className={`font-body text-body-sm ${previewTheme.subTextClass} text-pretty`}
+                >
                   {description.trim() || '0 PDFs uploaded · Ready for materials'}
                 </p>
               </div>
@@ -379,13 +403,19 @@ export const CreateCoursePage: React.FC = () => {
               <div className="flex flex-col gap-gutter-md">
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
-                    <span className={`font-label text-label-md ${previewTheme.subTextClass}`}>
+                    <span
+                      className={`font-label text-label-md ${previewTheme.subTextClass}`}
+                    >
                       Course mastery
                     </span>
                     <span className="font-label text-label-md tabular-nums">0%</span>
                   </div>
-                  <div className={`w-full h-2 rounded-full ${previewTheme.progressTrackClass} overflow-hidden`}>
-                    <div className={`h-full w-0 rounded-full ${previewTheme.progressFillClass}`} />
+                  <div
+                    className={`w-full h-2 rounded-full ${previewTheme.progressTrackClass} overflow-hidden`}
+                  >
+                    <div
+                      className={`h-full w-0 rounded-full ${previewTheme.progressFillClass}`}
+                    />
                   </div>
                 </div>
 
@@ -393,7 +423,10 @@ export const CreateCoursePage: React.FC = () => {
                   className={`flex items-center justify-between gap-2 pt-gutter-sm border-t ${previewTheme.dividerClass}`}
                 >
                   <span className="inline-flex items-center gap-1.5 font-label text-label-md">
-                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[16px]"
+                      aria-hidden="true"
+                    >
                       smart_toy
                     </span>
                     Ask AI Tutor

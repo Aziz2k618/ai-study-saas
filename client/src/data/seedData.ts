@@ -164,7 +164,15 @@ export const INITIAL_MATERIALS: CourseMaterial[] = [
       {
         page: 14,
         heading: 'Top-Down Memoization vs. Bottom-Up Tabulation',
-        keywords: ['memoization', 'tabulation', 'top-down', 'bottom-up', 'subproblems', 'optimal', 'recursion'],
+        keywords: [
+          'memoization',
+          'tabulation',
+          'top-down',
+          'bottom-up',
+          'subproblems',
+          'optimal',
+          'recursion',
+        ],
         text: 'Memoization caches overlapping subproblems top-down via recursion, evaluating only reachable states. Tabulation fills the DP table iteratively from base cases upward, avoiding call-stack overhead.',
       },
       {
@@ -199,7 +207,14 @@ export const INITIAL_MATERIALS: CourseMaterial[] = [
       {
         page: 7,
         heading: 'Greedy Choice Property & Exchange Argument',
-        keywords: ['greedy', 'choice', 'exchange', 'matroid', 'activity selection', 'fail'],
+        keywords: [
+          'greedy',
+          'choice',
+          'exchange',
+          'matroid',
+          'activity selection',
+          'fail',
+        ],
         text: 'A greedy algorithm succeeds when a problem exhibits both the greedy-choice property (a locally optimal choice can be extended to a global optimum via an exchange argument) and optimal substructure. Greedy fails when local choices foreclose better combinations, as in 0/1 Knapsack.',
       },
       {
@@ -228,7 +243,14 @@ export const INITIAL_MATERIALS: CourseMaterial[] = [
       {
         page: 5,
         heading: 'Algorithm Selection Checklist',
-        keywords: ['memoization', 'tabulation', 'dp', 'greedy', 'checklist', 'substructure'],
+        keywords: [
+          'memoization',
+          'tabulation',
+          'dp',
+          'greedy',
+          'checklist',
+          'substructure',
+        ],
         text: 'Summary: Use Greedy if an exchange argument proves safe local commitment; use DP (memoization or tabulation) when subproblems overlap and optimal choices depend on subproblem outcomes.',
       },
     ],
@@ -251,7 +273,15 @@ export const INITIAL_MATERIALS: CourseMaterial[] = [
       {
         page: 9,
         heading: 'NMDA Coincidence Detection & LTP',
-        keywords: ['ltp', 'nmda', 'ampa', 'calcium', 'potentiation', 'synaptic', 'plasticity'],
+        keywords: [
+          'ltp',
+          'nmda',
+          'ampa',
+          'calcium',
+          'potentiation',
+          'synaptic',
+          'plasticity',
+        ],
         text: 'Long-Term Potentiation (LTP) in hippocampal CA1 requires simultaneous presynaptic glutamate release and postsynaptic depolarization to expel the Mg2+ block from NMDA receptors, allowing Ca2+ influx and AMPA receptor insertion.',
       },
       {
@@ -849,12 +879,7 @@ export const INITIAL_QUIZZES: Quiz[] = [
         source: 'Week 08 PDF · p. 6',
         prompt:
           'When events B1, B2, ..., Bk partition the sample space, P(A) equals which sum?',
-        options: [
-          'Σ P(Bi | A)',
-          'Π P(A | Bi) P(Bi)',
-          'Σ P(A | Bi) P(Bi)',
-          'Σ P(A ∪ Bi)',
-        ],
+        options: ['Σ P(Bi | A)', 'Π P(A | Bi) P(Bi)', 'Σ P(A | Bi) P(Bi)', 'Σ P(A ∪ Bi)'],
         correctIndex: 2,
         explanation:
           'By the Law of Total Probability, P(A) = Σ P(A ∩ Bi) = Σ P(A | Bi) P(Bi) over any partition {Bi}.',
@@ -912,8 +937,7 @@ export const INITIAL_QUIZZES: Quiz[] = [
         id: 'gr-q2',
         topic: 'Dijkstra Preconditions',
         source: 'Lecture 08 PDF · p. 14',
-        prompt:
-          'Why can Dijkstra’s algorithm fail when edges have negative weights?',
+        prompt: 'Why can Dijkstra’s algorithm fail when edges have negative weights?',
         options: [
           'Priority queues cannot store negative integers',
           'Adjacency lists require undirected graphs',
@@ -976,7 +1000,8 @@ export const INITIAL_QUIZZES: Quiz[] = [
         id: 'gd-q2',
         topic: 'L1 Sparsity',
         source: 'Lecture 05 PDF · p. 19',
-        prompt: 'Why does L1 regularization tend to produce sparser weight vectors than L2 regularization?',
+        prompt:
+          'Why does L1 regularization tend to produce sparser weight vectors than L2 regularization?',
         options: [
           'L1 has a spherical constraint ball centered at the origin',
           'L1 imposes a diamond-shaped constraint region whose corners lie on the coordinate axes',
@@ -991,7 +1016,8 @@ export const INITIAL_QUIZZES: Quiz[] = [
         id: 'gd-q3',
         topic: 'Weight Decay',
         source: 'Lecture 05 PDF · p. 19',
-        prompt: 'What effect does L2 regularization have on large model weights during gradient updates?',
+        prompt:
+          'What effect does L2 regularization have on large model weights during gradient updates?',
         options: [
           'It shrinks weights proportionally toward zero at each step',
           'It forces weights to take discrete integer values',

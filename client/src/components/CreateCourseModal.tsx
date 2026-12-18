@@ -185,7 +185,9 @@ export const CreateCourseModal: React.FC = () => {
               </button>
               <button
                 type="submit"
-                style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                style={{
+                  background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                }}
                 className="px-4 py-2 rounded text-light-on-primary font-label text-label-lg hover:opacity-95"
               >
                 Save course

@@ -66,7 +66,8 @@ export const COURSE_ACCENT_THEMES: Record<CourseAccent, CourseAccentTheme> = {
   },
   light: {
     style: { background: '#FFFFFF' },
-    cardClass: 'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface',
+    cardClass:
+      'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface',
     badgeClass: 'bg-light-primary-soft text-light-on-primary-soft',
     subTextClass: 'text-light-on-surface-variant',
     titleClass: 'text-light-on-surface',

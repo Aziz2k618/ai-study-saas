@@ -81,13 +81,19 @@ function loadState(): PersistedState {
         ...defaults.notificationSettings,
         ...(parsed.notificationSettings || {}),
       },
-      courses: Array.isArray(parsed.courses) && parsed.courses.length > 0 ? parsed.courses : defaults.courses,
+      courses:
+        Array.isArray(parsed.courses) && parsed.courses.length > 0
+          ? parsed.courses
+          : defaults.courses,
       materials: Array.isArray(parsed.materials) ? parsed.materials : defaults.materials,
       conversations:
         Array.isArray(parsed.conversations) && parsed.conversations.length > 0
           ? parsed.conversations
           : defaults.conversations,
-      quizzes: Array.isArray(parsed.quizzes) && parsed.quizzes.length > 0 ? parsed.quizzes : defaults.quizzes,
+      quizzes:
+        Array.isArray(parsed.quizzes) && parsed.quizzes.length > 0
+          ? parsed.quizzes
+          : defaults.quizzes,
       notifications: Array.isArray(parsed.notifications)
         ? parsed.notifications
         : defaults.notifications,
@@ -198,7 +204,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const startNewConversation = (courseId?: string) => {
     setState((prev) => {
-      const targetCourseId = courseId || prev.selectedCourseId || prev.courses[0]?.id || 'cs301';
+      const targetCourseId =
+        courseId || prev.selectedCourseId || prev.courses[0]?.id || 'cs301';
       const course = prev.courses.find((c) => c.id === targetCourseId) || prev.courses[0];
       const newId = `conv-${targetCourseId}-${Date.now()}`;
       const newThread: ConversationThread = {
@@ -231,7 +238,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setState((prev) => ({
       ...prev,
       conversations: prev.conversations.map((c) =>
-        c.id === prev.activeConversationId ? { ...c, materialFilter: filter } : c
+        c.id === prev.activeConversationId ? { ...c, materialFilter: filter } : c,
       ),
     }));
   };
@@ -301,7 +308,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 dateLabel: 'Just now',
                 messages: [...c.messages, userMsg],
               }
-            : c
+            : c,
         ),
       }));
     }
@@ -315,7 +322,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         targetCourse,
         state.materials,
         filterForReply,
-        state.preferences.strictCitationMode
+        state.preferences.strictCitationMode,
       );
 
       const assistantMsg = {
@@ -330,9 +337,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setState((prev) => ({
         ...prev,
         conversations: prev.conversations.map((c) =>
-          c.id === targetConvId
-            ? { ...c, messages: [...c.messages, assistantMsg] }
-            : c
+          c.id === targetConvId ? { ...c, messages: [...c.messages, assistantMsg] } : c,
         ),
       }));
       setIsTutorLoading(false);
@@ -477,7 +482,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setState((prev) => {
       const remaining = prev.courses.filter((c) => c.id !== courseId);
       const nextSelected =
-        prev.selectedCourseId === courseId ? remaining[0]?.id || '' : prev.selectedCourseId;
+        prev.selectedCourseId === courseId
+          ? remaining[0]?.id || ''
+          : prev.selectedCourseId;
       return {
         ...prev,
         courses: remaining,
@@ -535,7 +542,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setState((prev) => ({
           ...prev,
           materials: prev.materials.map((m) =>
-            m.id === matId ? { ...m, indexProgress: 68 } : m
+            m.id === matId ? { ...m, indexProgress: 68 } : m,
           ),
         }));
       }, 350);
@@ -552,7 +559,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                   totalPages: extracted.totalPages,
                   excerpts: extracted.excerpts,
                 }
-              : m
+              : m,
           ),
           notifications: [
             {
@@ -591,7 +598,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         };
       }),
     }));
-    setPdfReader((prev) => (prev && prev.materialId === materialId ? { ...prev, page: nextPage } : prev));
+    setPdfReader((prev) =>
+      prev && prev.materialId === materialId ? { ...prev, page: nextPage } : prev,
+    );
   };
 
   const openPdfReader = (materialId: string, page?: number) => {
@@ -605,9 +614,18 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const closePdfReader = () => setPdfReader(null);
 
-  const generateQuiz = (courseId: string, sourceMaterialId: string, count: number): Quiz => {
+  const generateQuiz = (
+    courseId: string,
+    sourceMaterialId: string,
+    count: number,
+  ): Quiz => {
     const course = state.courses.find((c) => c.id === courseId) || state.courses[0];
-    const generated = generateQuizFromCourse(course, state.materials, sourceMaterialId, count);
+    const generated = generateQuizFromCourse(
+      course,
+      state.materials,
+      sourceMaterialId,
+      count,
+    );
     setState((prev) => ({
       ...prev,
       quizzes: [generated, ...prev.quizzes],
@@ -627,7 +645,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return generated;
   };
 
-  const saveQuizDraftAnswer = (quizId: string, questionIdx: number, answerIdx: number) => {
+  const saveQuizDraftAnswer = (
+    quizId: string,
+    questionIdx: number,
+    answerIdx: number,
+  ) => {
     setState((prev) => ({
       ...prev,
       quizzes: prev.quizzes.map((q) => {
@@ -639,16 +661,21 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }));
   };
 
-  const submitQuizAttempt = (quizId: string, finalAnswers: Array<number | null>): Quiz | null => {
+  const submitQuizAttempt = (
+    quizId: string,
+    finalAnswers: Array<number | null>,
+  ): Quiz | null => {
     let updatedQuiz: Quiz | null = null;
     setState((prev) => {
       const target = prev.quizzes.find((q) => q.id === quizId);
       if (!target) return prev;
       const correctCount = target.questions.reduce(
         (acc, q, idx) => (finalAnswers[idx] === q.correctIndex ? acc + 1 : acc),
-        0
+        0,
       );
-      const scorePercent = Math.round((correctCount / Math.max(1, target.questions.length)) * 100);
+      const scorePercent = Math.round(
+        (correctCount / Math.max(1, target.questions.length)) * 100,
+      );
       const missed = target.questions.length - correctCount;
       updatedQuiz = {
         ...target,
@@ -666,7 +693,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       // Update course mastery smoothly
       const nextCourses = prev.courses.map((c) => {
         if (c.id !== target.courseId) return c;
-        const blendedMastery = Math.min(99, Math.round(c.mastery * 0.65 + scorePercent * 0.35));
+        const blendedMastery = Math.min(
+          99,
+          Math.round(c.mastery * 0.65 + scorePercent * 0.35),
+        );
         return {
           ...c,
           mastery: blendedMastery,
@@ -695,7 +725,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               ...q,
               userAnswers: q.questions.map(() => null),
             }
-          : q
+          : q,
       ),
     }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -704,7 +734,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const markNotificationRead = (id: string) => {
     setState((prev) => ({
       ...prev,
-      notifications: prev.notifications.map((n) => (n.id === id ? { ...n, read: true } : n)),
+      notifications: prev.notifications.map((n) =>
+        n.id === id ? { ...n, read: true } : n,
+      ),
     }));
   };
 
@@ -717,7 +749,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const updateProfile = (profile: Partial<UserProfile>) => {
     setState((prev) => {
-      const nextName = profile.fullName !== undefined ? profile.fullName : prev.user.fullName;
+      const nextName =
+        profile.fullName !== undefined ? profile.fullName : prev.user.fullName;
       return {
         ...prev,
         user: {
@@ -788,7 +821,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       updateNotificationSettings,
       resetDemoWorkspace,
     }),
-    [state, isTutorLoading, quickCreateCourseOpen, pdfReader, activeCitation]
+    [state, isTutorLoading, quickCreateCourseOpen, pdfReader, activeCitation],
   );
 
   return <StudyContext.Provider value={value}>{children}</StudyContext.Provider>;

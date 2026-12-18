@@ -4,27 +4,23 @@ import { useStudy } from '../context/StudyContext';
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
 export const ActiveQuizPage: React.FC = () => {
-  const {
-    state,
-    navigate,
-    saveQuizDraftAnswer,
-    submitQuizAttempt,
-    resetQuizForRetry,
-  } = useStudy();
+  const { state, navigate, saveQuizDraftAnswer, submitQuizAttempt, resetQuizForRetry } =
+    useStudy();
 
-  const quiz =
-    state.quizzes.find((q) => q.id === state.activeQuizId) || state.quizzes[0];
+  const quiz = state.quizzes.find((q) => q.id === state.activeQuizId) || state.quizzes[0];
 
   const [mode, setMode] = useState<'take' | 'results'>(state.quizInitialMode);
   const [currentIndex, setCurrentIndex] = useState<number>(() => {
     if (!quiz) return 0;
     // Start on Q2 when first two are pre-answered, matching Stitch default showcase, else Q1
-    return quiz.userAnswers[0] !== null && quiz.userAnswers[1] !== null && quiz.questions.length > 1
+    return quiz.userAnswers[0] !== null &&
+      quiz.userAnswers[1] !== null &&
+      quiz.questions.length > 1
       ? 1
       : 0;
   });
   const [localAnswers, setLocalAnswers] = useState<Array<number | null>>(
-    () => quiz?.userAnswers || []
+    () => quiz?.userAnswers || [],
   );
   const [confirmOpen, setConfirmOpen] = useState(false);
 
@@ -33,9 +29,11 @@ export const ActiveQuizPage: React.FC = () => {
     setMode(state.quizInitialMode);
     setLocalAnswers(quiz.userAnswers);
     setCurrentIndex(
-      quiz.userAnswers[0] !== null && quiz.userAnswers[1] !== null && quiz.questions.length > 1
+      quiz.userAnswers[0] !== null &&
+        quiz.userAnswers[1] !== null &&
+        quiz.questions.length > 1
         ? 1
-        : 0
+        : 0,
     );
     setConfirmOpen(false);
   }, [quiz?.id, state.quizInitialMode]);
@@ -85,12 +83,12 @@ export const ActiveQuizPage: React.FC = () => {
   const firstName = state.user.fullName.split(' ')[0] || 'Maya';
   const correctCount = questions.reduce(
     (acc, q, idx) => (localAnswers[idx] === q.correctIndex ? acc + 1 : acc),
-    0
+    0,
   );
   const scorePercent =
     mode === 'results'
       ? Math.round((correctCount / Math.max(1, total)) * 100)
-      : quiz.scorePercent ?? 0;
+      : (quiz.scorePercent ?? 0);
   const circumference = 2 * Math.PI * 38;
   const filledDash = ((scorePercent / 100) * circumference).toFixed(1);
 
@@ -103,7 +101,8 @@ export const ActiveQuizPage: React.FC = () => {
             <section
               aria-label="Quiz progress and context"
               style={{
-                background: 'linear-gradient(135deg, #312E81 0%, #4338CA 52%, #6D28D9 100%)',
+                background:
+                  'linear-gradient(135deg, #312E81 0%, #4338CA 52%, #6D28D9 100%)',
               }}
               className="rounded-md p-card-padding lg:p-page-padding text-light-on-primary shadow-sm flex flex-col gap-gutter-lg"
             >
@@ -127,7 +126,10 @@ export const ActiveQuizPage: React.FC = () => {
                   onClick={() => navigate('quizzes')}
                   className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-navy-deep/40 border border-light-on-primary/20 text-light-on-primary font-label text-label-md hover:bg-navy-deep/60 transition-colors duration-state-change ease-state-change shrink-0"
                 >
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
                     arrow_back
                   </span>
                   <span>Exit Quiz</span>
@@ -198,7 +200,10 @@ export const ActiveQuizPage: React.FC = () => {
             >
               <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-soft text-light-on-primary-soft font-label text-label-md">
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[16px]"
+                    aria-hidden="true"
+                  >
                     menu_book
                   </span>
                   <span>{currentQuestion.topic}</span>
@@ -239,7 +244,10 @@ export const ActiveQuizPage: React.FC = () => {
                         <span
                           style={
                             isSelected
-                              ? { background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)' }
+                              ? {
+                                  background:
+                                    'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)',
+                                }
                               : undefined
                           }
                           className={`w-9 h-9 rounded font-headline text-label-lg flex items-center justify-center shrink-0 ${
@@ -263,9 +271,13 @@ export const ActiveQuizPage: React.FC = () => {
 
                       <span
                         className={`material-symbols-outlined text-[22px] shrink-0 ${
-                          isSelected ? 'text-light-primary-container' : 'text-light-outline-variant'
+                          isSelected
+                            ? 'text-light-primary-container'
+                            : 'text-light-outline-variant'
                         }`}
-                        style={isSelected ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                        style={
+                          isSelected ? { fontVariationSettings: "'FILL' 1" } : undefined
+                        }
                         aria-hidden="true"
                       >
                         {isSelected ? 'check_circle' : 'radio_button_unchecked'}
@@ -283,7 +295,10 @@ export const ActiveQuizPage: React.FC = () => {
                   onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
                   className="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
                 >
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
                     arrow_back
                   </span>
                   <span>Previous</span>
@@ -297,7 +312,10 @@ export const ActiveQuizPage: React.FC = () => {
                     className="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-cobalt text-on-cobalt font-label text-label-lg shadow-sm hover:opacity-95 disabled:opacity-45 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
                   >
                     <span>Next Question</span>
-                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                    >
                       arrow_forward
                     </span>
                   </button>
@@ -305,7 +323,9 @@ export const ActiveQuizPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setConfirmOpen(true)}
-                    style={{ background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)' }}
+                    style={{
+                      background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)',
+                    }}
                     className="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
                   >
                     <span
@@ -326,13 +346,19 @@ export const ActiveQuizPage: React.FC = () => {
             <section
               aria-labelledby="results-heading"
               style={{
-                background: 'linear-gradient(135deg, #312E81 0%, #4338CA 52%, #6D28D9 100%)',
+                background:
+                  'linear-gradient(135deg, #312E81 0%, #4338CA 52%, #6D28D9 100%)',
               }}
               className="rounded-md p-card-padding lg:p-page-padding text-light-on-primary shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-section-gap"
             >
               <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-lg">
                 <div className="relative w-24 h-24 shrink-0 flex items-center justify-center">
-                  <svg width="96" height="96" viewBox="0 0 96 96" aria-label="Quiz score percentage">
+                  <svg
+                    width="96"
+                    height="96"
+                    viewBox="0 0 96 96"
+                    aria-label="Quiz score percentage"
+                  >
                     <circle
                       cx="48"
                       cy="48"
@@ -371,11 +397,13 @@ export const ActiveQuizPage: React.FC = () => {
                     id="results-heading"
                     className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance"
                   >
-                    {scorePercent >= 80 ? `Great work, ${firstName}!` : `Good review, ${firstName}!`}
+                    {scorePercent >= 80
+                      ? `Great work, ${firstName}!`
+                      : `Good review, ${firstName}!`}
                   </h1>
                   <p className="font-body text-body-md text-light-primary-soft tabular-nums text-pretty">
-                    You answered {correctCount} out of {total} questions correctly and updated your{' '}
-                    {quiz.courseCode} mastery.
+                    You answered {correctCount} out of {total} questions correctly and
+                    updated your {quiz.courseCode} mastery.
                   </p>
                 </div>
               </div>
@@ -386,7 +414,10 @@ export const ActiveQuizPage: React.FC = () => {
                   onClick={handleRetry}
                   className="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-lime-sharp text-on-lime-sharp font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-sharp focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
                 >
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
                     replay
                   </span>
                   <span>Retry Quiz</span>
@@ -396,7 +427,10 @@ export const ActiveQuizPage: React.FC = () => {
                   onClick={() => navigate('quizzes')}
                   className="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-navy-deep/40 border border-light-on-primary/20 text-light-on-primary font-label text-label-lg hover:bg-navy-deep/60 transition-colors duration-state-change ease-state-change"
                 >
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
                     list_alt
                   </span>
                   <span>All Quizzes</span>
@@ -405,9 +439,15 @@ export const ActiveQuizPage: React.FC = () => {
             </section>
 
             {/* Answer Breakdown & Explanations */}
-            <section aria-labelledby="review-heading" className="flex flex-col gap-gutter-lg">
+            <section
+              aria-labelledby="review-heading"
+              className="flex flex-col gap-gutter-lg"
+            >
               <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <h2 id="review-heading" className="font-headline text-headline-md text-light-on-surface">
+                <h2
+                  id="review-heading"
+                  className="font-headline text-headline-md text-light-on-surface"
+                >
                   Answer review & PDF explanations
                 </h2>
                 <span className="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums shrink-0 whitespace-nowrap">
@@ -511,12 +551,18 @@ export const ActiveQuizPage: React.FC = () => {
             >
               <div className="flex items-center gap-gutter-md">
                 <span className="w-10 h-10 rounded bg-lime-sharp text-on-lime-sharp flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[22px]"
+                    aria-hidden="true"
+                  >
                     fact_check
                   </span>
                 </span>
                 <div className="flex flex-col">
-                  <h2 id="submit-modal-title" className="font-headline text-headline-md text-light-on-primary">
+                  <h2
+                    id="submit-modal-title"
+                    className="font-headline text-headline-md text-light-on-primary"
+                  >
                     Submit quiz?
                   </h2>
                   <span className="font-body text-body-sm text-light-primary-soft">
@@ -530,7 +576,10 @@ export const ActiveQuizPage: React.FC = () => {
                 onClick={() => setConfirmOpen(false)}
                 className="w-8 h-8 rounded bg-light-on-primary/15 text-light-on-primary flex items-center justify-center hover:bg-light-on-primary/25 transition-colors duration-state-change ease-state-change"
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
                   close
                 </span>
               </button>
@@ -567,7 +616,9 @@ export const ActiveQuizPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleConfirmSubmit}
-                  style={{ background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)' }}
+                  style={{
+                    background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)',
+                  }}
                   className="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-opacity duration-state-change ease-state-change"
                 >
                   <span

@@ -28,17 +28,17 @@ export const CourseWorkspacePage: React.FC = () => {
 
   const courseMaterials = useMemo(
     () => (course ? state.materials.filter((m) => m.courseId === course.id) : []),
-    [state.materials, course]
+    [state.materials, course],
   );
 
   const indexedMaterials = useMemo(
     () => courseMaterials.filter((m) => m.status === 'indexed'),
-    [courseMaterials]
+    [courseMaterials],
   );
 
   const courseQuizzes = useMemo(
     () => (course ? state.quizzes.filter((q) => q.courseId === course.id) : []),
-    [state.quizzes, course]
+    [state.quizzes, course],
   );
 
   if (!course) {
@@ -87,7 +87,7 @@ export const CourseWorkspacePage: React.FC = () => {
     completedQuizzes.length > 0
       ? Math.round(
           completedQuizzes.reduce((s, q) => s + (q.scorePercent || 0), 0) /
-            completedQuizzes.length
+            completedQuizzes.length,
         )
       : course.mastery;
 
@@ -196,7 +196,10 @@ export const CourseWorkspacePage: React.FC = () => {
               onClick={() => openTutor(course.id)}
               className="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-navy-deep text-on-navy-deep font-label text-label-lg hover:opacity-90 transition-opacity"
             >
-              <span className="material-symbols-outlined text-[18px] text-lime-sharp" aria-hidden="true">
+              <span
+                className="material-symbols-outlined text-[18px] text-lime-sharp"
+                aria-hidden="true"
+              >
                 smart_toy
               </span>
               <span>Ask AI Tutor</span>
@@ -285,10 +288,15 @@ export const CourseWorkspacePage: React.FC = () => {
               >
                 <div className="flex items-start sm:items-center gap-gutter-lg">
                   <span
-                    style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                    style={{
+                      background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                    }}
                     className="w-12 h-12 rounded-md text-light-on-primary flex items-center justify-center shrink-0 shadow-sm"
                   >
-                    <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[24px]"
+                      aria-hidden="true"
+                    >
                       cloud_upload
                     </span>
                   </span>
@@ -297,7 +305,8 @@ export const CourseWorkspacePage: React.FC = () => {
                       Upload PDF lecture materials
                     </h2>
                     <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                      Drag and drop syllabus, slides, or textbook PDFs (up to 50 MB). Automatically indexed for AI Tutor & Quizzes.
+                      Drag and drop syllabus, slides, or textbook PDFs (up to 50 MB).
+                      Automatically indexed for AI Tutor & Quizzes.
                     </p>
                   </div>
                 </div>
@@ -314,10 +323,15 @@ export const CourseWorkspacePage: React.FC = () => {
                     }}
                   />
                   <span
-                    style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                    style={{
+                      background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                    }}
                     className="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-opacity"
                   >
-                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                    >
                       upload_file
                     </span>
                     Browse PDFs
@@ -327,7 +341,10 @@ export const CourseWorkspacePage: React.FC = () => {
             </section>
 
             {/* Uploaded PDFs List */}
-            <section aria-labelledby="uploaded-pdfs-heading" className="flex flex-col gap-gutter-md">
+            <section
+              aria-labelledby="uploaded-pdfs-heading"
+              className="flex flex-col gap-gutter-md"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2
                   id="uploaded-pdfs-heading"
@@ -369,10 +386,15 @@ export const CourseWorkspacePage: React.FC = () => {
                           >
                             <span
                               className={`w-10 h-10 rounded flex items-center justify-center shrink-0 ${
-                                isIndexing ? 'bg-violet-soft text-violet-electric' : iconColors
+                                isIndexing
+                                  ? 'bg-violet-soft text-violet-electric'
+                                  : iconColors
                               }`}
                             >
-                              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                              <span
+                                className="material-symbols-outlined text-[20px]"
+                                aria-hidden="true"
+                              >
                                 {isIndexing ? 'hourglass_top' : 'picture_as_pdf'}
                               </span>
                             </span>
@@ -381,7 +403,8 @@ export const CourseWorkspacePage: React.FC = () => {
                                 {mat.fileName}
                               </h3>
                               <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                                {mat.sizeLabel} · Uploaded {mat.uploadedAt} · {mat.totalPages} pages
+                                {mat.sizeLabel} · Uploaded {mat.uploadedAt} ·{' '}
+                                {mat.totalPages} pages
                               </p>
                             </div>
                           </button>
@@ -401,7 +424,7 @@ export const CourseWorkspacePage: React.FC = () => {
                                   onClick={() =>
                                     openTutor(
                                       course.id,
-                                      `Summarize key points from ${mat.shortLabel}`
+                                      `Summarize key points from ${mat.shortLabel}`,
                                     )
                                   }
                                   className="px-3 py-1.5 rounded bg-light-primary-soft text-light-on-primary-soft font-label text-label-md hover:opacity-90"
@@ -416,7 +439,10 @@ export const CourseWorkspacePage: React.FC = () => {
                               onClick={() => deleteMaterial(mat.id)}
                               className="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container hover:border-light-error transition-colors"
                             >
-                              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                              <span
+                                className="material-symbols-outlined text-[18px]"
+                                aria-hidden="true"
+                              >
                                 delete
                               </span>
                             </button>
@@ -443,7 +469,8 @@ export const CourseWorkspacePage: React.FC = () => {
                             >
                               <div
                                 style={{
-                                  background: 'linear-gradient(90deg, #4338CA 0%, #6D28D9 100%)',
+                                  background:
+                                    'linear-gradient(90deg, #4338CA 0%, #6D28D9 100%)',
                                   width: `${mat.indexProgress}%`,
                                 }}
                                 className="h-full rounded-full transition-all duration-300"
@@ -458,7 +485,10 @@ export const CourseWorkspacePage: React.FC = () => {
               ) : (
                 <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-8 flex flex-col items-center text-center gap-gutter-md shadow-sm">
                   <span className="w-12 h-12 rounded-full bg-light-primary-soft text-light-on-primary-soft flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[24px]"
+                      aria-hidden="true"
+                    >
                       upload_file
                     </span>
                   </span>
@@ -467,7 +497,8 @@ export const CourseWorkspacePage: React.FC = () => {
                       No materials uploaded yet
                     </h3>
                     <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                      Upload your first lecture PDF or syllabus to unlock grounded AI Tutor answers and automatic quiz generation.
+                      Upload your first lecture PDF or syllabus to unlock grounded AI
+                      Tutor answers and automatic quiz generation.
                     </p>
                   </div>
                   <label className="cursor-pointer">
@@ -482,10 +513,15 @@ export const CourseWorkspacePage: React.FC = () => {
                       }}
                     />
                     <span
-                      style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                      style={{
+                        background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                      }}
                       className="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm"
                     >
-                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      <span
+                        className="material-symbols-outlined text-[18px]"
+                        aria-hidden="true"
+                      >
                         add
                       </span>
                       Upload your first PDF
@@ -497,7 +533,10 @@ export const CourseWorkspacePage: React.FC = () => {
           </div>
 
           {/* Right (4 cols): Course AI Tutor & Quick Quiz Generator */}
-          <aside aria-label="Course AI tools" className="lg:col-span-4 flex flex-col gap-section-gap">
+          <aside
+            aria-label="Course AI tools"
+            className="lg:col-span-4 flex flex-col gap-section-gap"
+          >
             <div className="rounded-md bg-navy-deep text-on-navy-deep overflow-hidden shadow-md">
               <div
                 style={{ background: 'linear-gradient(90deg, #6D28D9 0%, #DB2777 100%)' }}
@@ -507,10 +546,15 @@ export const CourseWorkspacePage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span
-                      style={{ background: 'linear-gradient(135deg, #6D28D9 0%, #4338CA 100%)' }}
+                      style={{
+                        background: 'linear-gradient(135deg, #6D28D9 0%, #4338CA 100%)',
+                      }}
                       className="w-8 h-8 rounded text-on-violet-electric flex items-center justify-center shrink-0"
                     >
-                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      <span
+                        className="material-symbols-outlined text-[18px]"
+                        aria-hidden="true"
+                      >
                         smart_toy
                       </span>
                     </span>
@@ -524,7 +568,8 @@ export const CourseWorkspacePage: React.FC = () => {
                 </div>
 
                 <p className="font-body text-body-sm text-light-primary-soft text-pretty">
-                  Every answer cites exact pages from your uploaded {course.code} materials.
+                  Every answer cites exact pages from your uploaded {course.code}{' '}
+                  materials.
                 </p>
 
                 <div className="flex flex-col gap-2">
@@ -535,17 +580,21 @@ export const CourseWorkspacePage: React.FC = () => {
                         course.id,
                         indexedMaterials[0]
                           ? `Summarize the main concepts in ${indexedMaterials[0].shortLabel}`
-                          : `What topics should I focus on first in ${course.code}?`
+                          : `What topics should I focus on first in ${course.code}?`,
                       )
                     }
                     className="text-left px-3 py-2 rounded bg-light-surface-container-lowest/10 hover:bg-light-surface-container-lowest/15 text-on-navy-deep font-body text-body-sm transition-colors"
                   >
-                    "Summarize key concepts from {indexedMaterials[0]?.shortLabel || course.code}"
+                    "Summarize key concepts from{' '}
+                    {indexedMaterials[0]?.shortLabel || course.code}"
                   </button>
                   <button
                     type="button"
                     onClick={() =>
-                      openTutor(course.id, `Explain common exam pitfalls in ${course.code}`)
+                      openTutor(
+                        course.id,
+                        `Explain common exam pitfalls in ${course.code}`,
+                      )
                     }
                     className="text-left px-3 py-2 rounded bg-light-surface-container-lowest/10 hover:bg-light-surface-container-lowest/15 text-on-navy-deep font-body text-body-sm transition-colors"
                   >
@@ -564,7 +613,9 @@ export const CourseWorkspacePage: React.FC = () => {
                   />
                   <button
                     type="submit"
-                    style={{ background: 'linear-gradient(135deg, #6D28D9 0%, #4338CA 100%)' }}
+                    style={{
+                      background: 'linear-gradient(135deg, #6D28D9 0%, #4338CA 100%)',
+                    }}
                     className="px-4 py-2 rounded text-on-violet-electric font-label text-label-lg hover:opacity-95 shrink-0"
                   >
                     Ask
@@ -580,7 +631,10 @@ export const CourseWorkspacePage: React.FC = () => {
                   Quick quiz generator
                 </h2>
                 <span className="w-8 h-8 rounded bg-lime-sharp text-on-lime-sharp flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
                     bolt
                   </span>
                 </span>
@@ -632,7 +686,9 @@ export const CourseWorkspacePage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleGenerateQuiz}
-                style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                style={{
+                  background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                }}
                 className="w-full py-2.5 rounded text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity"
               >
                 Generate Quiz
@@ -650,9 +706,9 @@ export const CourseWorkspacePage: React.FC = () => {
               Course overview
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              You have completed {course.completedModules} of {course.totalModules} modules in{' '}
-              {course.code} with {course.mastery}% overall mastery. Next milestone:{' '}
-              {course.nextMilestone}.
+              You have completed {course.completedModules} of {course.totalModules}{' '}
+              modules in {course.code} with {course.mastery}% overall mastery. Next
+              milestone: {course.nextMilestone}.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-2">
               <div className="rounded bg-light-surface-container-low p-gutter-md">
@@ -711,7 +767,10 @@ export const CourseWorkspacePage: React.FC = () => {
                 Full {course.code} AI Tutor Workspace
               </h2>
               <p className="font-body text-body-md text-light-primary-soft mt-1">
-                Ask multi-step questions across {courseMaterials.map((m) => m.shortLabel).join(', ') || 'your uploaded PDFs'} with clickable page-level citations.
+                Ask multi-step questions across{' '}
+                {courseMaterials.map((m) => m.shortLabel).join(', ') ||
+                  'your uploaded PDFs'}{' '}
+                with clickable page-level citations.
               </p>
             </div>
             <button
@@ -771,7 +830,10 @@ export const CourseWorkspacePage: React.FC = () => {
                       }
                       style={
                         qz.status === 'upcoming'
-                          ? { background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }
+                          ? {
+                              background:
+                                'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                            }
                           : undefined
                       }
                       className={`px-4 py-2 rounded font-label text-label-md shrink-0 ${
@@ -787,7 +849,8 @@ export const CourseWorkspacePage: React.FC = () => {
               </div>
             ) : (
               <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-card-padding text-light-on-surface-variant">
-                No quizzes generated for {course.code} yet. Use the Quick Quiz Generator on the right to create one from your materials!
+                No quizzes generated for {course.code} yet. Use the Quick Quiz Generator
+                on the right to create one from your materials!
               </div>
             )}
           </div>

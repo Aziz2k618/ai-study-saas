@@ -22,17 +22,18 @@ export const AiTutorPage: React.FC = () => {
     state.conversations[0];
 
   const activeCourse =
-    state.courses.find((c) => c.id === (activeConv?.courseId || state.selectedCourseId)) ||
-    state.courses[0];
+    state.courses.find(
+      (c) => c.id === (activeConv?.courseId || state.selectedCourseId),
+    ) || state.courses[0];
 
   const courseMaterials = useMemo(
     () =>
       activeCourse
         ? state.materials.filter(
-            (m) => m.courseId === activeCourse.id && m.status === 'indexed'
+            (m) => m.courseId === activeCourse.id && m.status === 'indexed',
           )
         : [],
-    [state.materials, activeCourse]
+    [state.materials, activeCourse],
   );
 
   useEffect(() => {
@@ -89,7 +90,9 @@ export const AiTutorPage: React.FC = () => {
       {/* AI Tutor Gradient Banner + Course/Material Selector */}
       <section
         aria-labelledby="tutor-heading"
-        style={{ background: 'linear-gradient(135deg, #0F172A 0%, #312E81 55%, #6D28D9 100%)' }}
+        style={{
+          background: 'linear-gradient(135deg, #0F172A 0%, #312E81 55%, #6D28D9 100%)',
+        }}
         className="rounded-md text-on-navy-deep p-card-padding shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg"
       >
         <div className="flex items-start sm:items-center gap-gutter-lg">
@@ -103,7 +106,10 @@ export const AiTutorPage: React.FC = () => {
           </span>
           <div className="flex flex-col gap-0.5">
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              <h1 id="tutor-heading" className="font-display text-headline-lg text-on-navy-deep">
+              <h1
+                id="tutor-heading"
+                className="font-display text-headline-lg text-on-navy-deep"
+              >
                 AI Tutor
               </h1>
               <span className="px-2.5 py-0.5 rounded-full bg-lime-sharp text-on-lime-sharp font-label text-label-sm">
@@ -130,7 +136,7 @@ export const AiTutorPage: React.FC = () => {
             >
               {state.courses.map((c) => {
                 const count = state.materials.filter(
-                  (m) => m.courseId === c.id && m.status === 'indexed'
+                  (m) => m.courseId === c.id && m.status === 'indexed',
                 ).length;
                 return (
                   <option key={c.id} value={c.id} className="text-light-on-surface">
@@ -176,7 +182,10 @@ export const AiTutorPage: React.FC = () => {
       {/* 2-Column Chat Interface */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-section-gap items-start">
         {/* Left (4 cols): Chat History & Grounded PDF Sources */}
-        <aside aria-label="Chat history and sources" className="lg:col-span-4 flex flex-col gap-section-gap">
+        <aside
+          aria-label="Chat history and sources"
+          className="lg:col-span-4 flex flex-col gap-section-gap"
+        >
           <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-padding flex flex-col gap-gutter-md shadow-sm">
             <div className="flex items-center justify-between">
               <h2 className="font-headline text-title-lg text-light-on-surface">
@@ -286,7 +295,9 @@ export const AiTutorPage: React.FC = () => {
           className="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col"
         >
           <div
-            style={{ background: 'linear-gradient(90deg, #4338CA 0%, #6D28D9 50%, #DB2777 100%)' }}
+            style={{
+              background: 'linear-gradient(90deg, #4338CA 0%, #6D28D9 50%, #DB2777 100%)',
+            }}
             className="h-1 w-full"
           />
 
@@ -295,7 +306,10 @@ export const AiTutorPage: React.FC = () => {
             {(!activeConv || activeConv.messages.length === 0) && !isTutorLoading && (
               <div className="my-auto py-8 flex flex-col items-center text-center gap-gutter-md">
                 <span className="w-12 h-12 rounded-full bg-violet-soft text-violet-electric flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[24px]"
+                    aria-hidden="true"
+                  >
                     smart_toy
                   </span>
                 </span>
@@ -304,7 +318,9 @@ export const AiTutorPage: React.FC = () => {
                     Ask {activeCourse?.code} AI Tutor
                   </h3>
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    Every answer is grounded in your uploaded {activeCourse?.code} PDFs with clickable page citations. Pick a prompt below or type your own question.
+                    Every answer is grounded in your uploaded {activeCourse?.code} PDFs
+                    with clickable page citations. Pick a prompt below or type your own
+                    question.
                   </p>
                 </div>
               </div>
@@ -315,7 +331,9 @@ export const AiTutorPage: React.FC = () => {
                 return (
                   <div key={msg.id} className="flex justify-end">
                     <div
-                      style={{ background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)' }}
+                      style={{
+                        background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)',
+                      }}
                       className="max-w-xl rounded-md px-gutter-lg py-gutter-md text-light-on-primary shadow-sm"
                     >
                       <p className="font-body text-body-md text-pretty">{msg.text}</p>
@@ -328,7 +346,10 @@ export const AiTutorPage: React.FC = () => {
                 return (
                   <article key={msg.id} className="flex items-start gap-gutter-md">
                     <span className="w-8 h-8 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0 mt-0.5">
-                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      <span
+                        className="material-symbols-outlined text-[18px]"
+                        aria-hidden="true"
+                      >
                         info
                       </span>
                     </span>
@@ -354,7 +375,10 @@ export const AiTutorPage: React.FC = () => {
               return (
                 <article key={msg.id} className="flex items-start gap-gutter-md">
                   <span className="w-8 h-8 rounded bg-violet-soft text-violet-electric flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                    >
                       smart_toy
                     </span>
                   </span>
@@ -372,7 +396,9 @@ export const AiTutorPage: React.FC = () => {
                         <ul className="flex flex-col gap-gutter-xs pl-4 list-disc font-body text-body-md text-light-on-surface-variant">
                           {msg.bullets.map((b, bIdx) => (
                             <li key={bIdx}>
-                              <strong className="text-light-on-surface">{b.label}:</strong>{' '}
+                              <strong className="text-light-on-surface">
+                                {b.label}:
+                              </strong>{' '}
                               {b.detail}
                             </li>
                           ))}
@@ -464,11 +490,16 @@ export const AiTutorPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isTutorLoading || !draft.trim()}
-                style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
+                style={{
+                  background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
+                }}
                 className="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0"
               >
                 <span>Send</span>
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
                   send
                 </span>
               </button>

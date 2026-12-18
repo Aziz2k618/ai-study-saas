@@ -7,9 +7,10 @@ export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState(state.user.email || 'maya.chen@university.edu');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [feedback, setFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(
-    null
-  );
+  const [feedback, setFeedback] = useState<{
+    type: 'error' | 'success';
+    text: string;
+  } | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,19 +64,34 @@ export const LoginPage: React.FC = () => {
               strokeDasharray="6 6"
             />
             <circle cx="110" cy="590" r="160" stroke="#93C5FD" strokeWidth="1.5" />
-            <path d="M 60 280 L 540 280" stroke="#C7D2FE" strokeWidth="1" strokeDasharray="4 8" />
-            <path d="M 220 40 L 220 660" stroke="#C7D2FE" strokeWidth="1" strokeDasharray="4 8" />
+            <path
+              d="M 60 280 L 540 280"
+              stroke="#C7D2FE"
+              strokeWidth="1"
+              strokeDasharray="4 8"
+            />
+            <path
+              d="M 220 40 L 220 660"
+              stroke="#C7D2FE"
+              strokeWidth="1"
+              strokeDasharray="4 8"
+            />
           </svg>
 
           {/* Brand Mark */}
           <div className="relative z-10 flex items-center justify-between gap-gutter-md">
             <div className="flex items-center gap-gutter-md">
               <span className="w-10 h-10 rounded bg-lime-sharp text-on-lime-sharp flex items-center justify-center shadow-sm shrink-0">
-                <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[22px]"
+                  aria-hidden="true"
+                >
                   school
                 </span>
               </span>
-              <span className="font-headline text-headline-md text-light-on-primary">AI Study</span>
+              <span className="font-headline text-headline-md text-light-on-primary">
+                AI Study
+              </span>
             </div>
             <span className="px-3 py-1 rounded-full bg-navy-deep/50 border border-light-on-primary/20 font-mono text-mono-sm text-lime-sharp">
               FALL 2026
@@ -89,14 +105,17 @@ export const LoginPage: React.FC = () => {
                 Turn lecture PDFs into active mastery.
               </h2>
               <p className="font-body text-body-md text-light-primary-soft max-w-md text-pretty">
-                Ask grounded questions with page-level citations, generate targeted quizzes, and track your semester progress in one workspace.
+                Ask grounded questions with page-level citations, generate targeted
+                quizzes, and track your semester progress in one workspace.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
               <div className="rounded-md bg-navy-deep/75 border border-light-on-primary/15 p-gutter-lg flex flex-col gap-gutter-sm shadow-sm">
                 <div className="flex items-center justify-between gap-gutter-sm">
-                  <span className="font-mono text-mono-sm text-lime-sharp">CS 301 · p. 14</span>
+                  <span className="font-mono text-mono-sm text-lime-sharp">
+                    CS 301 · p. 14
+                  </span>
                   <span
                     className="material-symbols-outlined text-[18px] text-lime-sharp"
                     aria-hidden="true"
@@ -112,7 +131,14 @@ export const LoginPage: React.FC = () => {
               <div className="rounded-md bg-light-surface-container-lowest text-light-on-surface p-gutter-lg flex items-center gap-gutter-md shadow-sm">
                 <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
                   <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
-                    <circle cx="24" cy="24" r="19" fill="none" stroke="#DCE1EE" strokeWidth="4.5" />
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="19"
+                      fill="none"
+                      stroke="#DCE1EE"
+                      strokeWidth="4.5"
+                    />
                     <circle
                       cx="24"
                       cy="24"
@@ -142,7 +168,10 @@ export const LoginPage: React.FC = () => {
           </div>
 
           <div className="relative z-10 flex items-center gap-gutter-sm text-light-primary-soft">
-            <span className="material-symbols-outlined text-[18px] text-lime-sharp" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-[18px] text-lime-sharp"
+              aria-hidden="true"
+            >
               verified_user
             </span>
             <span className="font-body text-body-sm">
@@ -172,7 +201,11 @@ export const LoginPage: React.FC = () => {
               </p>
             </div>
 
-            <form className="flex flex-col gap-gutter-lg" onSubmit={handleSubmit} noValidate>
+            <form
+              className="flex flex-col gap-gutter-lg"
+              onSubmit={handleSubmit}
+              noValidate
+            >
               <div className="flex flex-col gap-gutter-xs">
                 <label
                   htmlFor="login-email"
@@ -240,7 +273,10 @@ export const LoginPage: React.FC = () => {
                     onClick={() => setShowPassword((v) => !v)}
                     className="absolute right-2.5 w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low inline-flex items-center justify-center transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                    >
                       {showPassword ? 'visibility_off' : 'visibility'}
                     </span>
                   </button>
@@ -256,7 +292,10 @@ export const LoginPage: React.FC = () => {
                       : 'bg-success-container text-on-success-container'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[18px] shrink-0"
+                    aria-hidden="true"
+                  >
                     {feedback.type === 'error' ? 'error' : 'check_circle'}
                   </span>
                   <span>{feedback.text}</span>
@@ -265,7 +304,9 @@ export const LoginPage: React.FC = () => {
 
               <button
                 type="submit"
-                style={{ background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)' }}
+                style={{
+                  background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)',
+                }}
                 className="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-opacity"
               >
                 <span>Log In to AI Study</span>
@@ -306,9 +347,10 @@ export const RegistrationPage: React.FC = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [feedback, setFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(
-    null
-  );
+  const [feedback, setFeedback] = useState<{
+    type: 'error' | 'success';
+    text: string;
+  } | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -317,7 +359,10 @@ export const RegistrationPage: React.FC = () => {
       return;
     }
     if (password !== confirmPassword) {
-      setFeedback({ type: 'error', text: 'Passwords do not match. Please re-enter them.' });
+      setFeedback({
+        type: 'error',
+        text: 'Passwords do not match. Please re-enter them.',
+      });
       return;
     }
     setFeedback({
@@ -365,17 +410,27 @@ export const RegistrationPage: React.FC = () => {
               strokeWidth="1.5"
               strokeDasharray="5 5"
             />
-            <path d="M 40 340 L 560 340" stroke="#C7D2FE" strokeWidth="1" strokeDasharray="4 8" />
+            <path
+              d="M 40 340 L 560 340"
+              stroke="#C7D2FE"
+              strokeWidth="1"
+              strokeDasharray="4 8"
+            />
           </svg>
 
           <div className="relative z-10 flex items-center justify-between gap-gutter-md">
             <div className="flex items-center gap-gutter-md">
               <span className="w-10 h-10 rounded bg-lime-sharp text-on-lime-sharp flex items-center justify-center shadow-sm shrink-0">
-                <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[22px]"
+                  aria-hidden="true"
+                >
                   school
                 </span>
               </span>
-              <span className="font-headline text-headline-md text-light-on-primary">AI Study</span>
+              <span className="font-headline text-headline-md text-light-on-primary">
+                AI Study
+              </span>
             </div>
             <span className="px-3 py-1 rounded-full bg-navy-deep/45 border border-light-on-primary/20 font-label text-label-sm text-lime-sharp">
               Free for Students
@@ -388,14 +443,18 @@ export const RegistrationPage: React.FC = () => {
                 Build your AI-powered study workspace.
               </h2>
               <p className="font-body text-body-md text-light-primary-soft max-w-md text-pretty">
-                Organize every semester course, upload lecture slides, and master tough exams with cited AI explanations.
+                Organize every semester course, upload lecture slides, and master tough
+                exams with cited AI explanations.
               </p>
             </div>
 
             <div className="flex flex-col gap-gutter-sm">
               <div className="rounded-md bg-navy-deep/70 border border-light-on-primary/15 p-gutter-md flex items-center gap-gutter-md">
                 <span className="w-9 h-9 rounded bg-lime-sharp text-on-lime-sharp flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
                     upload_file
                   </span>
                 </span>
@@ -411,7 +470,10 @@ export const RegistrationPage: React.FC = () => {
 
               <div className="rounded-md bg-navy-deep/70 border border-light-on-primary/15 p-gutter-md flex items-center gap-gutter-md">
                 <span className="w-9 h-9 rounded bg-light-on-primary/15 text-lime-sharp flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
                     quiz
                   </span>
                 </span>
@@ -428,7 +490,10 @@ export const RegistrationPage: React.FC = () => {
           </div>
 
           <div className="relative z-10 flex items-center gap-gutter-sm text-light-primary-soft">
-            <span className="material-symbols-outlined text-[18px] text-lime-sharp" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-[18px] text-lime-sharp"
+              aria-hidden="true"
+            >
               auto_awesome
             </span>
             <span className="font-body text-body-sm">
@@ -458,7 +523,11 @@ export const RegistrationPage: React.FC = () => {
               </p>
             </div>
 
-            <form className="flex flex-col gap-gutter-lg" onSubmit={handleSubmit} noValidate>
+            <form
+              className="flex flex-col gap-gutter-lg"
+              onSubmit={handleSubmit}
+              noValidate
+            >
               <div className="flex flex-col gap-gutter-xs">
                 <label
                   htmlFor="register-name"
@@ -544,7 +613,10 @@ export const RegistrationPage: React.FC = () => {
                     onClick={() => setShowPass((v) => !v)}
                     className="absolute right-2.5 w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low inline-flex items-center justify-center transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                    >
                       {showPass ? 'visibility_off' : 'visibility'}
                     </span>
                   </button>
@@ -577,12 +649,17 @@ export const RegistrationPage: React.FC = () => {
                   />
                   <button
                     type="button"
-                    aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+                    aria-label={
+                      showConfirm ? 'Hide confirm password' : 'Show confirm password'
+                    }
                     aria-pressed={showConfirm}
                     onClick={() => setShowConfirm((v) => !v)}
                     className="absolute right-2.5 w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low inline-flex items-center justify-center transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                    <span
+                      className="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                    >
                       {showConfirm ? 'visibility_off' : 'visibility'}
                     </span>
                   </button>
@@ -598,7 +675,10 @@ export const RegistrationPage: React.FC = () => {
                       : 'bg-success-container text-on-success-container'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[18px] shrink-0"
+                    aria-hidden="true"
+                  >
                     {feedback.type === 'error' ? 'error' : 'check_circle'}
                   </span>
                   <span>{feedback.text}</span>
@@ -607,7 +687,9 @@ export const RegistrationPage: React.FC = () => {
 
               <button
                 type="submit"
-                style={{ background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)' }}
+                style={{
+                  background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)',
+                }}
                 className="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-opacity"
               >
                 <span>Create Account</span>

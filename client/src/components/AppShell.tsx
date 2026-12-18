@@ -32,12 +32,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
   const upcomingQuizCount = useMemo(
     () => state.quizzes.filter((q) => q.status === 'upcoming').length,
-    [state.quizzes]
+    [state.quizzes],
   );
 
   const unreadCount = useMemo(
     () => state.notifications.filter((n) => !n.read).length,
-    [state.notifications]
+    [state.notifications],
   );
 
   useEffect(() => {
@@ -83,19 +83,20 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
           (c) =>
             c.code.toLowerCase().includes(q) ||
             c.title.toLowerCase().includes(q) ||
-            c.subject.toLowerCase().includes(q)
+            c.subject.toLowerCase().includes(q),
         )
         .slice(0, 4),
       materials: state.materials
         .filter(
           (m) =>
-            m.fileName.toLowerCase().includes(q) || m.shortLabel.toLowerCase().includes(q)
+            m.fileName.toLowerCase().includes(q) ||
+            m.shortLabel.toLowerCase().includes(q),
         )
         .slice(0, 4),
       quizzes: state.quizzes
         .filter(
           (qz) =>
-            qz.title.toLowerCase().includes(q) || qz.courseCode.toLowerCase().includes(q)
+            qz.title.toLowerCase().includes(q) || qz.courseCode.toLowerCase().includes(q),
         )
         .slice(0, 4),
     };
@@ -165,10 +166,15 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 className="flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded text-left"
               >
                 <span
-                  style={{ background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)' }}
+                  style={{
+                    background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)',
+                  }}
                   className="w-9 h-9 rounded text-light-on-primary flex items-center justify-center shrink-0 shadow-sm"
                 >
-                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-[20px]"
+                    aria-hidden="true"
+                  >
                     school
                   </span>
                 </span>
@@ -182,7 +188,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 onClick={() => setSidebarOpen(false)}
                 className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   close
                 </span>
               </button>
@@ -262,7 +271,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 <span className="flex items-center gap-gutter-md">
                   <span
                     className={`material-symbols-outlined text-[20px] ${
-                      isRouteActive('ai-tutor') ? 'text-lime-sharp' : 'text-violet-electric'
+                      isRouteActive('ai-tutor')
+                        ? 'text-lime-sharp'
+                        : 'text-violet-electric'
                     }`}
                     style={
                       isRouteActive('ai-tutor')
@@ -537,7 +548,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                                 {qz.courseCode} · {qz.title}
                               </span>
                               <span className="font-label text-label-sm text-light-primary-container shrink-0 ml-2">
-                                {qz.status === 'upcoming' ? 'Start' : `${qz.scorePercent}%`}
+                                {qz.status === 'upcoming'
+                                  ? 'Start'
+                                  : `${qz.scorePercent}%`}
                               </span>
                             </button>
                           ))}
@@ -562,7 +575,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 }}
                 className="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   notifications
                 </span>
               </button>
@@ -670,7 +686,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                     }}
                     className="w-full flex items-center gap-2.5 px-3 py-2 rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low text-left"
                   >
-                    <span className="material-symbols-outlined text-[18px]">insights</span>
+                    <span className="material-symbols-outlined text-[18px]">
+                      insights
+                    </span>
                     <span>Progress & Analytics</span>
                   </button>
                   <button
@@ -681,7 +699,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                     }}
                     className="w-full flex items-center gap-2.5 px-3 py-2 rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low text-left"
                   >
-                    <span className="material-symbols-outlined text-[18px]">settings</span>
+                    <span className="material-symbols-outlined text-[18px]">
+                      settings
+                    </span>
                     <span>Account & Preferences</span>
                   </button>
                   <button

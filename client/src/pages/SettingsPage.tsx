@@ -4,13 +4,8 @@ import { useStudy } from '../context/StudyContext';
 const AVATAR_COLORS = ['#BEF264', '#DBEAFE', '#EDE9FE', '#CCFBF1', '#FEF3C7'];
 
 export const SettingsPage: React.FC = () => {
-  const {
-    state,
-    updateProfile,
-    updatePreferences,
-    updateNotificationSettings,
-    logout,
-  } = useStudy();
+  const { state, updateProfile, updatePreferences, updateNotificationSettings, logout } =
+    useStudy();
 
   const [fullName, setFullName] = useState(state.user.fullName);
   const [email, setEmail] = useState(state.user.email);
@@ -19,28 +14,33 @@ export const SettingsPage: React.FC = () => {
   const [avatarColor, setAvatarColor] = useState(state.user.avatarColor);
   const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
 
-  const [weeklyGoalHours, setWeeklyGoalHours] = useState(state.preferences.weeklyGoalHours);
-  const [defaultQuizLength, setDefaultQuizLength] = useState(state.preferences.defaultQuizLength);
+  const [weeklyGoalHours, setWeeklyGoalHours] = useState(
+    state.preferences.weeklyGoalHours,
+  );
+  const [defaultQuizLength, setDefaultQuizLength] = useState(
+    state.preferences.defaultQuizLength,
+  );
   const [strictCitationMode, setStrictCitationMode] = useState(
-    state.preferences.strictCitationMode
+    state.preferences.strictCitationMode,
   );
 
   const [quizDueReminders, setQuizDueReminders] = useState(
-    state.notificationSettings.quizDueReminders
+    state.notificationSettings.quizDueReminders,
   );
   const [pdfProcessingAlerts, setPdfProcessingAlerts] = useState(
-    state.notificationSettings.pdfProcessingAlerts
+    state.notificationSettings.pdfProcessingAlerts,
   );
   const [weeklyMasteryDigest, setWeeklyMasteryDigest] = useState(
-    state.notificationSettings.weeklyMasteryDigest
+    state.notificationSettings.weeklyMasteryDigest,
   );
 
   const [currentPw, setCurrentPw] = useState('');
   const [newPw, setNewPw] = useState('');
   const [confirmPw, setConfirmPw] = useState('');
-  const [pwFeedback, setPwFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(
-    null
-  );
+  const [pwFeedback, setPwFeedback] = useState<{
+    type: 'error' | 'success';
+    text: string;
+  } | null>(null);
 
   const [savedBannerVisible, setSavedBannerVisible] = useState(false);
 
@@ -75,7 +75,10 @@ export const SettingsPage: React.FC = () => {
       return;
     }
     if (newPw.length < 8) {
-      setPwFeedback({ type: 'error', text: 'New password must be at least 8 characters.' });
+      setPwFeedback({
+        type: 'error',
+        text: 'New password must be at least 8 characters.',
+      });
       return;
     }
     if (newPw !== confirmPw) {
@@ -85,14 +88,13 @@ export const SettingsPage: React.FC = () => {
     setCurrentPw('');
     setNewPw('');
     setConfirmPw('');
-    setPwFeedback({ type: 'success', text: 'Password updated for your AI Study account.' });
+    setPwFeedback({
+      type: 'success',
+      text: 'Password updated for your AI Study account.',
+    });
   };
 
-  const renderSwitch = (
-    checked: boolean,
-    onToggle: () => void,
-    label: string
-  ) => (
+  const renderSwitch = (checked: boolean, onToggle: () => void, label: string) => (
     <button
       type="button"
       role="switch"
@@ -131,7 +133,8 @@ export const SettingsPage: React.FC = () => {
             Settings
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Manage your student profile, security, notifications, and AI study preferences.
+            Manage your student profile, security, notifications, and AI study
+            preferences.
           </p>
         </div>
 
@@ -142,7 +145,10 @@ export const SettingsPage: React.FC = () => {
             style={{ background: 'linear-gradient(135deg, #312E81 0%, #6D28D9 100%)' }}
             className="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
           >
-            <span className="material-symbols-outlined text-[18px] text-lime-sharp" aria-hidden="true">
+            <span
+              className="material-symbols-outlined text-[18px] text-lime-sharp"
+              aria-hidden="true"
+            >
               check_circle
             </span>
             <span>Save Changes</span>
@@ -180,7 +186,9 @@ export const SettingsPage: React.FC = () => {
       {/* Profile Identity Banner Card */}
       <section
         aria-label="Student profile overview"
-        style={{ background: 'linear-gradient(135deg, #312E81 0%, #4338CA 52%, #6D28D9 100%)' }}
+        style={{
+          background: 'linear-gradient(135deg, #312E81 0%, #4338CA 52%, #6D28D9 100%)',
+        }}
         className="rounded-md p-card-padding lg:p-page-padding text-light-on-primary shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg"
       >
         <div className="flex items-center gap-gutter-lg">
@@ -203,7 +211,8 @@ export const SettingsPage: React.FC = () => {
               {email || state.user.email}
             </span>
             <span className="font-body text-body-sm text-light-primary-soft">
-              {state.user.yearLabel} · {major || state.user.major} · {state.courses.length} active courses
+              {state.user.yearLabel} · {major || state.user.major} ·{' '}
+              {state.courses.length} active courses
             </span>
           </div>
         </div>
@@ -237,7 +246,9 @@ export const SettingsPage: React.FC = () => {
                   }}
                   style={{ backgroundColor: color }}
                   className={`w-6 h-6 rounded-full border-2 ${
-                    avatarColor === color ? 'border-white scale-110' : 'border-transparent'
+                    avatarColor === color
+                      ? 'border-white scale-110'
+                      : 'border-transparent'
                   }`}
                 />
               ))}
@@ -268,7 +279,10 @@ export const SettingsPage: React.FC = () => {
                 </span>
               </div>
               <span className="w-9 h-9 rounded bg-light-primary-soft text-light-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   person
                 </span>
               </span>
@@ -362,7 +376,10 @@ export const SettingsPage: React.FC = () => {
                 </span>
               </div>
               <span className="w-9 h-9 rounded bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   lock
                 </span>
               </span>
@@ -467,7 +484,10 @@ export const SettingsPage: React.FC = () => {
                 </span>
               </div>
               <span className="w-9 h-9 rounded bg-violet-soft text-violet-electric flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   tune
                 </span>
               </span>
@@ -526,7 +546,7 @@ export const SettingsPage: React.FC = () => {
                 {renderSwitch(
                   strictCitationMode,
                   () => setStrictCitationMode((v) => !v),
-                  'Strict PDF citation mode'
+                  'Strict PDF citation mode',
                 )}
               </div>
             </div>
@@ -572,7 +592,7 @@ export const SettingsPage: React.FC = () => {
                 {renderSwitch(
                   quizDueReminders,
                   () => setQuizDueReminders((v) => !v),
-                  'Quiz due-date reminders'
+                  'Quiz due-date reminders',
                 )}
               </div>
 
@@ -588,7 +608,7 @@ export const SettingsPage: React.FC = () => {
                 {renderSwitch(
                   pdfProcessingAlerts,
                   () => setPdfProcessingAlerts((v) => !v),
-                  'PDF processing alerts'
+                  'PDF processing alerts',
                 )}
               </div>
 
@@ -604,7 +624,7 @@ export const SettingsPage: React.FC = () => {
                 {renderSwitch(
                   weeklyMasteryDigest,
                   () => setWeeklyMasteryDigest((v) => !v),
-                  'Weekly mastery digest'
+                  'Weekly mastery digest',
                 )}
               </div>
             </div>
@@ -644,7 +664,10 @@ export const SettingsPage: React.FC = () => {
                 onClick={logout}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-error-container text-light-on-error-container font-label text-label-md hover:opacity-90 transition-opacity duration-state-change ease-state-change shrink-0"
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
                   logout
                 </span>
                 <span>Log Out</span>

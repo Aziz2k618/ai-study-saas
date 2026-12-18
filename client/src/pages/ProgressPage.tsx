@@ -52,7 +52,7 @@ export const ProgressPage: React.FC = () => {
 
   const completedQuizzes = useMemo(
     () => state.quizzes.filter((q) => q.status === 'completed'),
-    [state.quizzes]
+    [state.quizzes],
   );
 
   const avgQuizAccuracy = useMemo(() => {
@@ -182,13 +182,17 @@ export const ProgressPage: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-on-primary/15">
             <div className="rounded bg-navy-deep/35 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
-              <span className="font-body text-body-sm text-light-primary-soft">Total courses</span>
+              <span className="font-body text-body-sm text-light-primary-soft">
+                Total courses
+              </span>
               <span className="font-stat text-headline-md text-light-on-primary tabular-nums">
                 {state.courses.length}
               </span>
             </div>
             <div className="rounded bg-navy-deep/35 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
-              <span className="font-body text-body-sm text-light-primary-soft">Quizzes done</span>
+              <span className="font-body text-body-sm text-light-primary-soft">
+                Quizzes done
+              </span>
               <span className="font-stat text-headline-md text-lime-sharp tabular-nums">
                 {completedQuizzes.length}
               </span>
@@ -202,7 +206,10 @@ export const ProgressPage: React.FC = () => {
           <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-padding shadow-sm flex flex-col justify-between gap-gutter-md h-full">
             <div className="flex items-center justify-between gap-gutter-sm">
               <span className="w-10 h-10 rounded bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   target
                 </span>
               </span>
@@ -233,16 +240,27 @@ export const ProgressPage: React.FC = () => {
           >
             <div className="flex items-center justify-between gap-gutter-sm">
               <span className="w-10 h-10 rounded bg-light-on-primary/15 text-lime-sharp flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
                   schedule
                 </span>
               </span>
               <span className="font-mono text-mono-sm text-light-primary-soft tabular-nums">
-                {Math.min(100, Math.round((18.5 / Math.max(1, state.preferences.weeklyGoalHours)) * 100))}% goal
+                {Math.min(
+                  100,
+                  Math.round(
+                    (18.5 / Math.max(1, state.preferences.weeklyGoalHours)) * 100,
+                  ),
+                )}
+                % goal
               </span>
             </div>
             <div className="flex flex-col gap-gutter-xs">
-              <span className="font-stat text-stat-xl text-on-cobalt tabular-nums">18.5h</span>
+              <span className="font-stat text-stat-xl text-on-cobalt tabular-nums">
+                18.5h
+              </span>
               <span className="font-label text-label-md text-light-primary-soft">
                 Weekly study time
               </span>
@@ -253,7 +271,9 @@ export const ProgressPage: React.FC = () => {
                 style={{
                   width: `${Math.min(
                     100,
-                    Math.round((18.5 / Math.max(1, state.preferences.weeklyGoalHours)) * 100)
+                    Math.round(
+                      (18.5 / Math.max(1, state.preferences.weeklyGoalHours)) * 100,
+                    ),
                   )}%`,
                 }}
               />
@@ -388,21 +408,66 @@ export const ProgressPage: React.FC = () => {
                 </linearGradient>
               </defs>
 
-              <line x1="44" y1="24" x2="500" y2="24" stroke="#E2E8F0" strokeDasharray="4 4" />
-              <line x1="44" y1="74" x2="500" y2="74" stroke="#E2E8F0" strokeDasharray="4 4" />
-              <line x1="44" y1="124" x2="500" y2="124" stroke="#E2E8F0" strokeDasharray="4 4" />
+              <line
+                x1="44"
+                y1="24"
+                x2="500"
+                y2="24"
+                stroke="#E2E8F0"
+                strokeDasharray="4 4"
+              />
+              <line
+                x1="44"
+                y1="74"
+                x2="500"
+                y2="74"
+                stroke="#E2E8F0"
+                strokeDasharray="4 4"
+              />
+              <line
+                x1="44"
+                y1="124"
+                x2="500"
+                y2="124"
+                stroke="#E2E8F0"
+                strokeDasharray="4 4"
+              />
               <line x1="44" y1="174" x2="500" y2="174" stroke="#CBD5E1" />
 
-              <text x="6" y="28" fill="#64748B" fontFamily="JetBrains Mono, monospace" fontSize="11">
+              <text
+                x="6"
+                y="28"
+                fill="#64748B"
+                fontFamily="JetBrains Mono, monospace"
+                fontSize="11"
+              >
                 100%
               </text>
-              <text x="12" y="78" fill="#64748B" fontFamily="JetBrains Mono, monospace" fontSize="11">
+              <text
+                x="12"
+                y="78"
+                fill="#64748B"
+                fontFamily="JetBrains Mono, monospace"
+                fontSize="11"
+              >
                 85%
               </text>
-              <text x="12" y="128" fill="#64748B" fontFamily="JetBrains Mono, monospace" fontSize="11">
+              <text
+                x="12"
+                y="128"
+                fill="#64748B"
+                fontFamily="JetBrains Mono, monospace"
+                fontSize="11"
+              >
                 70%
               </text>
-              <text x="12" y="178" fill="#64748B" fontFamily="JetBrains Mono, monospace" fontSize="11">
+              <text
+                x="12"
+                y="178"
+                fill="#64748B"
+                fontFamily="JetBrains Mono, monospace"
+                fontSize="11"
+              >
                 55%
               </text>
 
@@ -419,13 +484,62 @@ export const ProgressPage: React.FC = () => {
                 strokeLinejoin="round"
               />
 
-              <circle cx="64" cy="114" r="5" fill="#FFFFFF" stroke="#1D4ED8" strokeWidth="3" />
-              <circle cx="136" cy="98" r="5" fill="#FFFFFF" stroke="#1D4ED8" strokeWidth="3" />
-              <circle cx="208" cy="106" r="5" fill="#FFFFFF" stroke="#4338CA" strokeWidth="3" />
-              <circle cx="280" cy="78" r="5" fill="#FFFFFF" stroke="#4338CA" strokeWidth="3" />
-              <circle cx="352" cy="62" r="5" fill="#FFFFFF" stroke="#6D28D9" strokeWidth="3" />
-              <circle cx="424" cy="72" r="5" fill="#FFFFFF" stroke="#6D28D9" strokeWidth="3" />
-              <circle cx="490" cy="48" r="6.5" fill="#BEF264" stroke="#312E81" strokeWidth="3" />
+              <circle
+                cx="64"
+                cy="114"
+                r="5"
+                fill="#FFFFFF"
+                stroke="#1D4ED8"
+                strokeWidth="3"
+              />
+              <circle
+                cx="136"
+                cy="98"
+                r="5"
+                fill="#FFFFFF"
+                stroke="#1D4ED8"
+                strokeWidth="3"
+              />
+              <circle
+                cx="208"
+                cy="106"
+                r="5"
+                fill="#FFFFFF"
+                stroke="#4338CA"
+                strokeWidth="3"
+              />
+              <circle
+                cx="280"
+                cy="78"
+                r="5"
+                fill="#FFFFFF"
+                stroke="#4338CA"
+                strokeWidth="3"
+              />
+              <circle
+                cx="352"
+                cy="62"
+                r="5"
+                fill="#FFFFFF"
+                stroke="#6D28D9"
+                strokeWidth="3"
+              />
+              <circle
+                cx="424"
+                cy="72"
+                r="5"
+                fill="#FFFFFF"
+                stroke="#6D28D9"
+                strokeWidth="3"
+              />
+              <circle
+                cx="490"
+                cy="48"
+                r="6.5"
+                fill="#BEF264"
+                stroke="#312E81"
+                strokeWidth="3"
+              />
 
               <text
                 x="472"
@@ -438,13 +552,31 @@ export const ProgressPage: React.FC = () => {
                 92%
               </text>
 
-              <text x="52" y="196" fill="#64748B" fontFamily="Inter, sans-serif" fontSize="11">
+              <text
+                x="52"
+                y="196"
+                fill="#64748B"
+                fontFamily="Inter, sans-serif"
+                fontSize="11"
+              >
                 Nov 18
               </text>
-              <text x="194" y="196" fill="#64748B" fontFamily="Inter, sans-serif" fontSize="11">
+              <text
+                x="194"
+                y="196"
+                fill="#64748B"
+                fontFamily="Inter, sans-serif"
+                fontSize="11"
+              >
                 Nov 28
               </text>
-              <text x="338" y="196" fill="#64748B" fontFamily="Inter, sans-serif" fontSize="11">
+              <text
+                x="338"
+                y="196"
+                fill="#64748B"
+                fontFamily="Inter, sans-serif"
+                fontSize="11"
+              >
                 Dec 6
               </text>
               <text
@@ -517,7 +649,9 @@ export const ProgressPage: React.FC = () => {
                   className="text-left rounded bg-light-surface-container-low/70 border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:border-light-primary-container transition-colors"
                 >
                   <div className="flex flex-col gap-gutter-xs min-w-0">
-                    <span className={`font-mono text-mono-sm ${textColor}`}>{course.code}</span>
+                    <span className={`font-mono text-mono-sm ${textColor}`}>
+                      {course.code}
+                    </span>
                     <span className="font-label text-label-lg text-light-on-surface text-pretty">
                       {course.title}
                     </span>
