@@ -80,7 +80,7 @@ export const PdfViewerModal: React.FC = () => {
         <div
           ref={dialogRef}
           tabIndex={-1}
-          className="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-padding shadow-lg flex flex-col gap-gutter-lg"
+          className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-padding shadow-lg flex flex-col gap-gutter-lg"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-start justify-between gap-gutter-md">
