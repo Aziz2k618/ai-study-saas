@@ -13,6 +13,10 @@ export const PdfViewerModal: React.FC = () => {
     setActiveCitation,
   } = useStudy();
   const dialogRef = useRef<HTMLDivElement>(null);
+  const closePdfReaderRef = useRef(closePdfReader);
+  const setActiveCitationRef = useRef(setActiveCitation);
+  closePdfReaderRef.current = closePdfReader;
+  setActiveCitationRef.current = setActiveCitation;
 
   // Keep keyboard users inside the active dialog and restore focus on close.
   useEffect(() => {
@@ -29,9 +33,9 @@ export const PdfViewerModal: React.FC = () => {
       if (event.key === 'Escape') {
         event.preventDefault();
         if (activeCitation) {
-          setActiveCitation(null);
+          setActiveCitationRef.current(null);
         } else {
-          closePdfReader();
+          closePdfReaderRef.current();
         }
         return;
       }
@@ -62,7 +66,7 @@ export const PdfViewerModal: React.FC = () => {
       document.removeEventListener('keydown', handleKeyDown);
       previouslyFocused?.focus();
     };
-  }, [activeCitation, pdfReader, closePdfReader, setActiveCitation]);
+  }, [Boolean(activeCitation), Boolean(pdfReader)]);
 
   if (activeCitation) {
     return (
