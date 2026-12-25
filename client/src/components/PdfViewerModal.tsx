@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useStudy } from '../context/StudyContext';
 
 export const PdfViewerModal: React.FC = () => {
@@ -6,11 +6,63 @@ export const PdfViewerModal: React.FC = () => {
     state,
     pdfReader,
     closePdfReader,
+    openPdfReader,
     advancePdfPage,
     openTutor,
     activeCitation,
     setActiveCitation,
   } = useStudy();
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  // Keep keyboard users inside the active dialog and restore focus on close.
+  useEffect(() => {
+    if (!activeCitation && !pdfReader) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    const focusableSelector =
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    dialog?.querySelector<HTMLElement>(focusableSelector)?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        if (activeCitation) {
+          setActiveCitation(null);
+        } else {
+          closePdfReader();
+        }
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialog) return;
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(focusableSelector),
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      previouslyFocused?.focus();
+    };
+  }, [activeCitation, pdfReader, closePdfReader, setActiveCitation]);
 
   if (activeCitation) {
     return (
@@ -22,6 +74,8 @@ export const PdfViewerModal: React.FC = () => {
         onClick={() => setActiveCitation(null)}
       >
         <div
+          ref={dialogRef}
+          tabIndex={-1}
           className="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-padding shadow-lg flex flex-col gap-gutter-lg"
           onClick={(e) => e.stopPropagation()}
         >
@@ -57,18 +111,20 @@ export const PdfViewerModal: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                const matId = activeCitation.materialId;
-                const page = activeCitation.page;
+                const { materialId, page } = activeCitation;
+                const material = state.materials.find((m) => m.id === materialId);
                 setActiveCitation(null);
-                const mat = state.materials.find((m) => m.id === matId);
-                if (mat) {
-                  // Open reader modal via window timeout so state updates smoothly
-                  advancePdfPage(mat.id, page);
+                if (material) {
+                  // Open the reader at the cited page; advancing alone does not open it.
+                  openPdfReader(
+                    material.id,
+                    Math.max(1, Math.min(material.totalPages, page)),
+                  );
                 }
               }}
               className="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low"
             >
-              Close & Bookmark p. {activeCitation.page}
+              Open PDF at p. {activeCitation.page}
             </button>
           </div>
         </div>
@@ -105,6 +161,8 @@ export const PdfViewerModal: React.FC = () => {
       onClick={closePdfReader}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className="w-full max-w-2xl bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -136,7 +194,14 @@ export const PdfViewerModal: React.FC = () => {
 
         <div className="p-card-padding flex flex-col gap-gutter-lg overflow-y-auto">
           {/* Progress bar */}
-          <div className="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+          <div
+            className="w-full h-2 rounded-full bg-light-surface-container overflow-hidden"
+            role="progressbar"
+            aria-label="PDF reading progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={percent}
+          >
             <div
               className="h-full rounded-full bg-cobalt transition-all duration-state-change"
               style={{ width: `${percent}%` }}
