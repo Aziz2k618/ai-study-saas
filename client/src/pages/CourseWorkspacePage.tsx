@@ -73,6 +73,7 @@ export const CourseWorkspacePage: React.FC = () => {
   };
 
   const handleGenerateQuiz = () => {
+    if (indexedMaterials.length === 0) return;
     const qz = generateQuiz(course.id, quizSourceId, quizCount);
     startQuiz(qz.id);
   };
@@ -326,7 +327,7 @@ export const CourseWorkspacePage: React.FC = () => {
                     style={{
                       background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
                     }}
-                    className="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-opacity"
+                    className="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <span
                       className="material-symbols-outlined text-[18px]"
@@ -683,13 +684,19 @@ export const CourseWorkspacePage: React.FC = () => {
                 </select>
               </div>
 
+              {indexedMaterials.length === 0 && (
+                <p className="font-body text-body-sm text-light-on-surface-variant">
+                  Index at least one PDF before generating a grounded quiz.
+                </p>
+              )}
               <button
                 type="button"
                 onClick={handleGenerateQuiz}
+              disabled={indexedMaterials.length === 0}
                 style={{
                   background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
                 }}
-                className="w-full py-2.5 rounded text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity"
+                className="w-full py-2.5 rounded text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 Generate Quiz
               </button>
@@ -876,6 +883,7 @@ export const CourseWorkspacePage: React.FC = () => {
             <button
               type="button"
               onClick={handleGenerateQuiz}
+              disabled={indexedMaterials.length === 0}
               style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
               className="w-full py-2.5 rounded text-light-on-primary font-label text-label-lg hover:opacity-95"
             >
