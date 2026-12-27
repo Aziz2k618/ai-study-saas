@@ -81,19 +81,12 @@ function loadState(): PersistedState {
         ...defaults.notificationSettings,
         ...(parsed.notificationSettings || {}),
       },
-      courses:
-        Array.isArray(parsed.courses) && parsed.courses.length > 0
-          ? parsed.courses
-          : defaults.courses,
+      courses: Array.isArray(parsed.courses) ? parsed.courses : defaults.courses,
       materials: Array.isArray(parsed.materials) ? parsed.materials : defaults.materials,
-      conversations:
-        Array.isArray(parsed.conversations) && parsed.conversations.length > 0
-          ? parsed.conversations
-          : defaults.conversations,
-      quizzes:
-        Array.isArray(parsed.quizzes) && parsed.quizzes.length > 0
-          ? parsed.quizzes
-          : defaults.quizzes,
+      conversations: Array.isArray(parsed.conversations)
+        ? parsed.conversations
+        : defaults.conversations,
+      quizzes: Array.isArray(parsed.quizzes) ? parsed.quizzes : defaults.quizzes,
       notifications: Array.isArray(parsed.notifications)
         ? parsed.notifications
         : defaults.notifications,
@@ -479,6 +472,16 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const deleteCourse = (courseId: string) => {
+    const removedMaterialIds = state.materials
+      .filter((material) => material.courseId === courseId)
+      .map((material) => material.id);
+    setPdfReader((prev) =>
+      prev && removedMaterialIds.includes(prev.materialId) ? null : prev,
+    );
+    setActiveCitation((prev) =>
+      prev && removedMaterialIds.includes(prev.materialId) ? null : prev,
+    );
+
     setState((prev) => {
       const remaining = prev.courses.filter((c) => c.id !== courseId);
       const remainingQuizzes = prev.quizzes.filter((q) => q.courseId !== courseId);
@@ -590,6 +593,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const deleteMaterial = (materialId: string) => {
+    setPdfReader((prev) => (prev?.materialId === materialId ? null : prev));
+    setActiveCitation((prev) =>
+      prev?.materialId === materialId ? null : prev,
+    );
     setState((prev) => ({
       ...prev,
       materials: prev.materials.filter((m) => m.id !== materialId),
