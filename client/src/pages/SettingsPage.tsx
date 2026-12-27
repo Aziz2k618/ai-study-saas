@@ -45,6 +45,12 @@ export const SettingsPage: React.FC = () => {
   const [savedBannerVisible, setSavedBannerVisible] = useState(false);
 
   const handleSaveAll = () => {
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail.includes('@') || !normalizedEmail.split('@')[1]?.includes('.')) {
+      setPwFeedback({ type: 'error', text: 'Please enter a valid email address before saving.' });
+      return;
+    }
+    setPwFeedback(null);
     updateProfile({
       fullName: fullName.trim() || state.user.fullName,
       email: email.trim() || state.user.email,
@@ -90,7 +96,7 @@ export const SettingsPage: React.FC = () => {
     setConfirmPw('');
     setPwFeedback({
       type: 'success',
-      text: 'Password updated for your AI Study account.',
+      text: 'Password update is simulated in this demo; connect authentication to change it securely.',
     });
   };
 
