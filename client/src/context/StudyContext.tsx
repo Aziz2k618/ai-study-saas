@@ -485,10 +485,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     setState((prev) => {
       const remaining = prev.courses.filter((c) => c.id !== courseId);
+      const removedQuizIds = prev.quizzes
+        .filter((q) => q.courseId === courseId)
+        .map((q) => q.id);
       const remainingQuizzes = prev.quizzes.filter((q) => q.courseId !== courseId);
-      const deletingActiveQuiz = prev.quizzes.some(
-        (q) => q.id === prev.activeQuizId && q.courseId === courseId,
-      );
+      const deletingActiveQuiz = removedQuizIds.includes(prev.activeQuizId);
       const nextSelected =
         prev.selectedCourseId === courseId
           ? remaining[0]?.id || ''
@@ -501,7 +502,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         quizzes: remainingQuizzes,
         activeQuizId: deletingActiveQuiz ? remainingQuizzes[0]?.id || '' : prev.activeQuizId,
         conversations: prev.conversations.filter((c) => c.courseId !== courseId),
-        notifications: prev.notifications.filter((n) => n.courseId !== courseId),
+        notifications: prev.notifications.filter(
+          (n) => n.courseId !== courseId && (!n.quizId || !removedQuizIds.includes(n.quizId)),
+        ),
         route:
           prev.route === 'course-workspace'
             ? 'courses'
