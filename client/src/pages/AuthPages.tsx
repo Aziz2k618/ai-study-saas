@@ -32,7 +32,7 @@ export const LoginPage: React.FC = () => {
     }
     setFeedback({
       type: 'success',
-      text: 'Signed in successfully. Redirecting to your Student Dashboard...',
+      text: 'Demo sign-in successful. Redirecting to your Student Dashboard...',
     });
     window.setTimeout(() => {
       login(email.trim());
@@ -42,7 +42,7 @@ export const LoginPage: React.FC = () => {
   const handleForgotPassword = () => {
     setFeedback({
       type: 'success',
-      text: `Password reset instructions sent to ${email.trim() || 'your university email'}.`,
+      text: `Password reset is a demo interaction; connect an email service to send real instructions.`,
     });
   };
 
@@ -380,7 +380,7 @@ export const RegistrationPage: React.FC = () => {
     }
     setFeedback({
       type: 'success',
-      text: 'Account created! Preparing your AI Study workspace...',
+      text: 'Demo account created. Preparing your AI Study workspace...',
     });
     window.setTimeout(() => {
       register(fullName.trim(), email.trim());
