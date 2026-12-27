@@ -22,6 +22,7 @@ export const CourseWorkspacePage: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('materials');
   const [isDragging, setIsDragging] = useState(false);
+  const [uploadError, setUploadError] = useState('');
   const [inlinePrompt, setInlinePrompt] = useState('');
   const [quizSourceId, setQuizSourceId] = useState<string>('all');
   const [quizCount, setQuizCount] = useState<number>(5);
@@ -61,7 +62,22 @@ export const CourseWorkspacePage: React.FC = () => {
 
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
-    await uploadPdfs(course.id, Array.from(fileList));
+
+    const files = Array.from(fileList);
+    const invalidType = files.find((file) => !/\\.(pdf|txt|md)$/i.test(file.name));
+    if (invalidType) {
+      setUploadError(`“${invalidType.name}” is not a supported file. Upload PDF, TXT, or MD files.`);
+      return;
+    }
+
+    const oversized = files.find((file) => file.size > 50 * 1024 * 1024);
+    if (oversized) {
+      setUploadError(`“${oversized.name}” exceeds the 50 MB file limit.`);
+      return;
+    }
+
+    setUploadError('');
+    await uploadPdfs(course.id, files);
   };
 
   const handleInlineAsk = (e: React.FormEvent) => {
@@ -268,6 +284,11 @@ export const CourseWorkspacePage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-section-gap items-start">
           {/* Left (8 cols) */}
           <div className="lg:col-span-8 flex flex-col gap-section-gap">
+            {uploadError && (
+              <p role="alert" className="font-body text-body-sm text-light-error">
+                {uploadError}
+              </p>
+            )}
             {/* Drag-and-Drop PDF Upload Zone */}
             <section aria-label="Upload course PDFs">
               <div
