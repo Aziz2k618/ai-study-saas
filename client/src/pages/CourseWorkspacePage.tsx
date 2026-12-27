@@ -64,7 +64,7 @@ export const CourseWorkspacePage: React.FC = () => {
     if (!fileList || fileList.length === 0) return;
 
     const files = Array.from(fileList);
-    const invalidType = files.find((file) => !/\\.(pdf|txt|md)$/i.test(file.name));
+    const invalidType = files.find((file) => !/\.(pdf|txt|md)$/i.test(file.name));
     if (invalidType) {
       setUploadError(`“${invalidType.name}” is not a supported file. Upload PDF, TXT, or MD files.`);
       return;
