@@ -200,6 +200,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const targetCourseId =
         courseId || prev.selectedCourseId || prev.courses[0]?.id || 'cs301';
       const course = prev.courses.find((c) => c.id === targetCourseId) || prev.courses[0];
+      if (!course) return prev;
       const newId = `conv-${targetCourseId}-${Date.now()}`;
       const newThread: ConversationThread = {
         id: newId,
