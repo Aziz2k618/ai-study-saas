@@ -46,7 +46,7 @@ export const SettingsPage: React.FC = () => {
 
   const handleSaveAll = () => {
     const normalizedEmail = email.trim();
-    if (!/^\\S+@\\S+\\.\\S+$/.test(normalizedEmail)) {
+    if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
       setPwFeedback({ type: 'error', text: 'Please enter a valid email address before saving.' });
       return;
     }
