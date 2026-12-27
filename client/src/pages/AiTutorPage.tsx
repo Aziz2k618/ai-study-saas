@@ -5,6 +5,7 @@ export const AiTutorPage: React.FC = () => {
   const {
     state,
     isTutorLoading,
+    navigate,
     selectConversation,
     startNewConversation,
     setConversationMaterialFilter,
@@ -124,6 +125,18 @@ export const AiTutorPage: React.FC = () => {
 
         {/* Course / Material Selector & New Conversation */}
         <div className="flex flex-wrap items-center gap-gutter-md w-full lg:w-auto shrink-0">
+          {state.courses.length === 0 && (
+            <p role="status" className="font-body text-body-sm text-light-primary-soft">
+              Create a course before starting an AI Tutor conversation.
+              <button
+                type="button"
+                onClick={() => navigate('create-course')}
+                className="ml-2 font-label text-label-md text-lime-sharp underline"
+              >
+                Create course
+              </button>
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-gutter-sm w-full sm:w-auto">
             <label htmlFor="tutor-course-select" className="sr-only">
               Select course
@@ -169,7 +182,8 @@ export const AiTutorPage: React.FC = () => {
           <button
             type="button"
             onClick={() => startNewConversation(activeCourse?.id)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-lime-sharp text-on-lime-sharp font-label text-label-md hover:opacity-90 transition-opacity"
+            disabled={!activeCourse}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-lime-sharp text-on-lime-sharp font-label text-label-md hover:opacity-90 transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
               add

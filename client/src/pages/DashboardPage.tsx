@@ -16,6 +16,14 @@ export const DashboardPage: React.FC = () => {
 
   const [quickPrompt, setQuickPrompt] = useState('');
 
+  const overviewDate = new Date()
+    .toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'short',
+      day: 'numeric',
+    })
+    .toUpperCase();
+
   const firstName = state.user.fullName.split(' ')[0] || 'Maya';
   const indexedCount = useMemo(
     () => state.materials.filter((m) => m.status === 'indexed').length,
@@ -73,7 +81,7 @@ export const DashboardPage: React.FC = () => {
       >
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-mono text-mono-sm text-light-primary-container">
-            THURSDAY, DEC 17 · STUDY OVERVIEW
+            {overviewDate} · STUDY OVERVIEW
           </span>
           <h1
             id="welcome-heading"

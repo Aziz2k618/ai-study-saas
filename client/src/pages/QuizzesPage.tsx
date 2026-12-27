@@ -59,6 +59,7 @@ export const QuizzesPage: React.FC = () => {
 
   const handleGenerateSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (genCourseMaterials.length === 0) return;
     const qz = generateQuiz(genCourseId, genSourceMatId, genCount);
     setGenModalOpen(false);
     startQuiz(qz.id);
@@ -594,6 +595,12 @@ export const QuizzesPage: React.FC = () => {
                 </select>
               </div>
 
+              {genCourseMaterials.length === 0 && (
+                <p role="status" className="font-body text-body-sm text-light-on-surface-variant">
+                  This course has no indexed PDFs yet. Index a PDF in its Course Workspace to generate a grounded quiz.
+                </p>
+              )}
+
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   type="button"
@@ -604,10 +611,11 @@ export const QuizzesPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
+                  disabled={genCourseMaterials.length === 0}
                   style={{
                     background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
                   }}
-                  className="px-4 py-2 rounded text-light-on-primary font-label text-label-lg hover:opacity-95"
+                  className="px-4 py-2 rounded text-light-on-primary font-label text-label-lg hover:opacity-95 disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   Start Quiz
                 </button>

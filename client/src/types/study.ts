@@ -53,7 +53,7 @@ export interface CourseMaterial {
   totalPages: number;
   currentPage: number;
   lastStudiedLabel: string;
-  status: 'indexing' | 'indexed';
+  status: 'indexing' | 'indexed' | 'failed';
   indexProgress: number;
   ringColor: 'cobalt' | 'teal' | 'violet';
   excerpts: MaterialExcerpt[];

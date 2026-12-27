@@ -22,6 +22,7 @@ export const CourseWorkspacePage: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('materials');
   const [isDragging, setIsDragging] = useState(false);
+  const [uploadError, setUploadError] = useState('');
   const [inlinePrompt, setInlinePrompt] = useState('');
   const [quizSourceId, setQuizSourceId] = useState<string>('all');
   const [quizCount, setQuizCount] = useState<number>(5);
@@ -61,7 +62,22 @@ export const CourseWorkspacePage: React.FC = () => {
 
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
-    await uploadPdfs(course.id, Array.from(fileList));
+
+    const files = Array.from(fileList);
+    const invalidType = files.find((file) => !/\.(pdf|txt|md)$/i.test(file.name));
+    if (invalidType) {
+      setUploadError(`“${invalidType.name}” is not a supported file. Upload PDF, TXT, or MD files.`);
+      return;
+    }
+
+    const oversized = files.find((file) => file.size > 50 * 1024 * 1024);
+    if (oversized) {
+      setUploadError(`“${oversized.name}” exceeds the 50 MB file limit.`);
+      return;
+    }
+
+    setUploadError('');
+    await uploadPdfs(course.id, files);
   };
 
   const handleInlineAsk = (e: React.FormEvent) => {
@@ -73,6 +89,7 @@ export const CourseWorkspacePage: React.FC = () => {
   };
 
   const handleGenerateQuiz = () => {
+    if (indexedMaterials.length === 0) return;
     const qz = generateQuiz(course.id, quizSourceId, quizCount);
     startQuiz(qz.id);
   };
@@ -267,6 +284,11 @@ export const CourseWorkspacePage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-section-gap items-start">
           {/* Left (8 cols) */}
           <div className="lg:col-span-8 flex flex-col gap-section-gap">
+            {uploadError && (
+              <p role="alert" className="font-body text-body-sm text-light-error">
+                {uploadError}
+              </p>
+            )}
             {/* Drag-and-Drop PDF Upload Zone */}
             <section aria-label="Upload course PDFs">
               <div
@@ -326,7 +348,7 @@ export const CourseWorkspacePage: React.FC = () => {
                     style={{
                       background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
                     }}
-                    className="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-opacity"
+                    className="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <span
                       className="material-symbols-outlined text-[18px]"
@@ -683,13 +705,19 @@ export const CourseWorkspacePage: React.FC = () => {
                 </select>
               </div>
 
+              {indexedMaterials.length === 0 && (
+                <p className="font-body text-body-sm text-light-on-surface-variant">
+                  Index at least one PDF before generating a grounded quiz.
+                </p>
+              )}
               <button
                 type="button"
                 onClick={handleGenerateQuiz}
+              disabled={indexedMaterials.length === 0}
                 style={{
                   background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)',
                 }}
-                className="w-full py-2.5 rounded text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity"
+                className="w-full py-2.5 rounded text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 Generate Quiz
               </button>
@@ -876,6 +904,7 @@ export const CourseWorkspacePage: React.FC = () => {
             <button
               type="button"
               onClick={handleGenerateQuiz}
+              disabled={indexedMaterials.length === 0}
               style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)' }}
               className="w-full py-2.5 rounded text-light-on-primary font-label text-label-lg hover:opacity-95"
             >
