@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useStudy } from '../context/StudyContext';
 
-const isValidEmail = (email: string): boolean => /^\\S+@\\S+\\.\\S+$/.test(email);
+const isValidEmail = (email: string): boolean => /^\S+@\S+\.\S+$/.test(email);
 
 export const LoginPage: React.FC = () => {
   const { state, login, navigate } = useStudy();
