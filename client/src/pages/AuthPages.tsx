@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useStudy } from '../context/StudyContext';
 
+const isValidEmail = (email: string): boolean => /^\\S+@\\S+\\.\\S+$/.test(email);
+
 export const LoginPage: React.FC = () => {
   const { state, login, navigate } = useStudy();
 
@@ -18,6 +20,13 @@ export const LoginPage: React.FC = () => {
       setFeedback({
         type: 'error',
         text: 'Please enter both your university email and password.',
+      });
+      return;
+    }
+    if (!isValidEmail(email.trim())) {
+      setFeedback({
+        type: 'error',
+        text: 'Please enter a valid email address.',
       });
       return;
     }
@@ -356,6 +365,10 @@ export const RegistrationPage: React.FC = () => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !password.trim()) {
       setFeedback({ type: 'error', text: 'Please complete all required fields.' });
+      return;
+    }
+    if (!isValidEmail(email.trim())) {
+      setFeedback({ type: 'error', text: 'Please enter a valid email address.' });
       return;
     }
     if (password !== confirmPassword) {
